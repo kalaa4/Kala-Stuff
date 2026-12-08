@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala' Stuff — Wizarding Study & Productivity</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Inter, & Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Magical Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mahogany: {
+              950: '#1a0f0a',
+              900: '#261710',
+              800: '#382218',
+              700: '#4e3122',
+              600: '#6b4430',
+            },
+            parchment: {
+              50: '#fcf9f2',
+              100: '#f6efe0',
+              200: '#ebdcb9',
+              300: '#dec48e',
+              400: '#cfa963',
+            },
+            antiqueGold: {
+              300: '#f3d98b',
+              400: '#e2bd56',
+              500: '#c59b27',
+              600: '#9e7818',
+            },
+            pastel: {
+              yellow: '#fef3c7',
+              blue: '#dbeafe',
+              sage: '#dcfce7',
+              pink: '#fce7f3',
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['"Playfair Display"', 'serif'],
+            crimson: ['"Crimson Text"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'magical': '0 0 18px rgba(226, 189, 86, 0.35)',
+            'magical-lg': '0 0 28px rgba(226, 189, 86, 0.55)',
+            'parchment': '0 10px 30px -5px rgba(26, 15, 10, 0.45), inset 0 0 40px rgba(207, 169, 99, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Parchment & Dark Academia Textures */
+    body {
+      background-color: #1a0f0a;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(107, 68, 48, 0.16) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 6px);
+      color: #f6efe0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .parchment-card {
+      background-color: #f6efe0;
+      background-image: 
+        radial-gradient(ellipse at top left, rgba(255,255,255,0.6), transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(207, 169, 99, 0.35), transparent 65%);
+      color: #261710;
+      border: 1px solid #cfa963;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(222, 196, 142, 0.4);
+    }
+
+    .wood-panel {
+      background: linear-gradient(145deg, #2e1b12 0%, #1f120c 100%);
+      border: 1px solid rgba(197, 155, 39, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Marauder's Map Footsteps & Glow */
+    .magical-btn {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .magical-btn:hover {
+      box-shadow: 0 0 16px rgba(226, 189, 86, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(197, 155, 39, 0.25) 0%, rgba(197, 155, 39, 0.05) 100%);
+      border-left: 3px solid #e2bd56;
+      color: #f3d98b;
+      box-shadow: inset 0 0 12px rgba(226, 189, 86, 0.15);
+    }
+
+    /* Quill Strikethrough Animation */
+    .quill-strike {
+      position: relative;
+      opacity: 0.72;
+    }
+    .quill-strike::after {
+      content: '';
+      position: absolute;
+      left: -2%;
+      top: 50%;
+      width: 104%;
+      height: 2.5px;
+      background: #4e3122;
+      border-radius: 999px;
+      transform: rotate(-1.2deg);
+      animation: drawQuill 0.35s ease-out forwards;
+    }
+    @keyframes drawQuill {
+      from { width: 0%; }
+      to { width: 104%; }
+    }
+
+    /* Sticky Note Tilt & Shadow */
+    .sticky-note {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 3px 6px 14px rgba(26, 15, 10, 0.28);
+    }
+    .sticky-note:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 12px 24px rgba(26, 15, 10, 0.4), 0 0 12px rgba(226, 189, 86, 0.3);
+      z-index: 10;
+    }
+
+    /* Bookshelf Wood Grain & Book Spines */
+    .shelf-plank {
+      background: linear-gradient(180deg, #5c3a28 0%, #3d2417 55%, #24140c 100%);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.15);
+      border-top: 2px solid #7c513a;
+    }
+
+    .book-spine {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      box-shadow: -2px 0 6px rgba(0,0,0,0.45), inset 2px 0 4px rgba(255,255,255,0.18), inset -3px 0 5px rgba(0,0,0,0.35);
+    }
+    .book-spine:hover {
+      transform: translateY(-10px) scale(1.03);
+      filter: brightness(1.12);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.6), 0 0 14px rgba(226, 189, 86, 0.5);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a0f0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6b4430;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c59b27;
+    }
+
+    /* Floating Sparkles */
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-8px) scale(1.2); opacity: 0.9; }
+    }
+    .sparkle {
+      animation: floatSparkle 3.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-antiqueGold-500 selection:text-mahogany-950">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="magical-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="parchment-card px-5 py-3.5 rounded-xl shadow-magical-lg flex items-center gap-3 border-2 border-antiqueGold-500 max-w-sm">
+      <span class="text-xl text-antiqueGold-600"><i class="fa-solid fa-wand-sparkles"></i></span>
+      <div>
+        <p id="toast-title" class="font-cinzel font-bold text-xs uppercase tracking-wider text-mahogany-900">Mantra Berhasil</p>
+        <p id="toast-msg" class="text-sm text-mahogany-800 font-medium">Perubahan telah dicatat di perkamen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Top Header (Marauder's Map Bar) -->
+  <header class="lg:hidden wood-panel px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-antiqueGold-500/30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-antiqueGold-400 to-antiqueGold-600 flex items-center justify-center text-mahogany-950 shadow-magical">
+        <i class="fa-solid fa-hat-wizard text-lg"></i>
+      </div>
+      <div>
+        <h1 class="font-cinzel font-bold text-lg text-parchment-100 tracking-wide">Kala' Stuff</h1>
+        <p class="text-[10px] text-antiqueGold-300 italic font-crimson">I solemnly swear I am up to good study</p>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="p-2.5 rounded-lg bg-mahogany-800 text-antiqueGold-300 border border-antiqueGold-500/30">
+      <i class="fa-solid fa-map-location-dot text-lg"></i>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation: Marauder's Map Theme -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 wood-panel transform -translate-x-full lg:translate-x-0 lg:static lg:flex flex-col justify-between transition-transform duration-300 ease-in-out border-r border-antiqueGold-500/30">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-antiqueGold-500/20 relative overflow-hidden">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-antiqueGold-300 via-antiqueGold-500 to-antiqueGold-600 flex items-center justify-center text-mahogany-950 shadow-magical">
+            <i class="fa-solid fa-hat-wizard text-xl"></i>
+          </div>
+          <div>
+            <h1 class="font-cinzel font-extrabold text-xl text-parchment-50 tracking-wider">Kala' Stuff</h1>
+            <p class="text-xs text-antiqueGold-300 font-crimson italic">Marauder's Study Map</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-antiqueGold-500/15 flex items-center justify-between text-[11px] text-parchment-300">
+          <span><i class="fa-solid fa-shoe-prints text-antiqueGold-400 mr-1.5"></i>Jejak Aktif</span>
+          <span id="sidebar-house-badge" class="px-2 py-0.5 rounded-full bg-red-950/80 text-amber-300 border border-amber-500/40 font-cinzel text-[10px]">Gryffindor</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1.5">
+        <p class="px-3 text-[10px] font-cinzel uppercase tracking-widest text-parchment-400/70 mb-2">Peta Ruangan Hogwarts</p>
+        
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-compass w-5 text-center text-antiqueGold-400"></i>
+          <span>Aula Utama (Dashboard)</span>
+        </button>
+
+        <button onclick="navigateTo('todos')" data-nav="todos" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-scroll w-5 text-center text-antiqueGold-400"></i>
+          <span>Papan Sticky Notes</span>
+        </button>
+
+        <button onclick="navigateTo('pomodoro')" data-nav="pomodoro" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-hourglass-half w-5 text-center text-antiqueGold-400"></i>
+          <span>Wizarding Pomodoro</span>
+        </button>
+
+        <button onclick="navigateTo('planner')" data-nav="planner" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-calendar-days w-5 text-center text-antiqueGold-400"></i>
+          <span>Time-Blocking Planner</span>
+        </button>
+
+        <button onclick="navigateTo('library')" data-nav="library" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-book-journal-whills w-5 text-center text-antiqueGold-400"></i>
+          <span>Hogwarts Bookshelf</span>
+        </button>
+
+        <button onclick="navigateTo('idcard')" data-nav="idcard" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-parchment-200 hover:bg-mahogany-800/70 transition">
+          <i class="fa-solid fa-id-card w-5 text-center text-antiqueGold-400"></i>
+          <span>Kartu Pelajar Penyihir</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Marauder's Oath & Stats -->
+    <div class="p-4 m-4 rounded-xl bg-mahogany-950/80 border border-antiqueGold-500/25">
+      <div class="flex items-center justify-between text-xs text-parchment-300 mb-1.5">
+        <span>Total Jam Fokus</span>
+        <span id="sidebar-study-hours" class="font-cinzel font-bold text-antiqueGold-400">0.0 Jam</span>
+      </div>
+      <div class="w-full bg-mahogany-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="sidebar-xp-bar" class="bg-gradient-to-r from-antiqueGold-500 to-antiqueGold-300 h-full w-1/4 transition-all duration-500"></div>
+      </div>
+      <p class="text-[11px] font-crimson italic text-center text-parchment-400">
+        "Mischief Managed — Data tersimpan otomatis di perkamen lokal."
+      </p>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+
+  <!-- Main Workspace Area -->
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- ==================== VIEW 1: DASHBOARD (AULA UTAMA) ==================== -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <!-- Top Welcome & Daily Wizarding Motivation Banner -->
+      <div class="parchment-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-3 right-4 text-antiqueGold-600/20 text-6xl pointer-events-none">
+          <i class="fa-solid fa-feather-pointed"></i>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-mahogany-700/20 pb-5 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mahogany-900 text-antiqueGold-300 text-xs font-cinzel tracking-wider mb-2">
+              <i class="fa-solid fa-sparkles sparkle"></i> Aula Besar Hogwarts
+            </span>
+            <h2 class="font-cinzel font-bold text-2xl sm:text-3xl text-mahogany-950">
+              Selamat Datang, <span id="dash-student-name" class="text-mahogany-700 underline decoration-antiqueGold-500">Penyihir Muda</span>!
+            </h2>
+            <p id="dash-date-display" class="text-sm text-mahogany-700 mt-1 font-medium"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="navigateTo('pomodoro')" class="magical-btn px-4 py-2.5 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel text-xs font-semibold flex items-center gap-2 border border-antiqueGold-500/40">
+              <i class="fa-solid fa-play"></i> Mulai Belajar
+            </button>
+            <button onclick="navigateTo('idcard')" class="magical-btn px-4 py-2.5 rounded-xl bg-parchment-200 text-mahogany-900 font-cinzel text-xs font-semibold flex items-center gap-2 border border-mahogany-700/30">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Edit Profil
+            </button>
+          </div>
+        </div>
+
+        <!-- Feature 6: Daily Wizarding Motivation Widget -->
+        <div class="bg-parchment-50/90 rounded-xl p-5 border border-antiqueGold-400/60 shadow-inner flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-cinzel font-bold uppercase tracking-wider text-antiqueGold-600">
+              <i class="fa-solid fa-quote-left"></i> Ramalan Motivasi Harian
+            </div>
+            <p id="quote-text" class="font-playfair italic text-lg sm:text-xl text-mahogany-950 leading-relaxed">
+              "Kebahagiaan dapat ditemukan bahkan di saat-saat tergelap sekalipun, jika seseorang ingat untuk menyalakan cahaya."
+            </p>
+            <p id="quote-author" class="text-xs font-cinzel font-semibold text-mahogany-700">
+              — Albus Dumbledore
+            </p>
+          </div>
+          <button onclick="randomizeQuote()" class="magical-btn shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-antiqueGold-500 to-antiqueGold-600 text-mahogany-950 font-cinzel font-bold text-xs flex items-center gap-2 shadow">
+            <i class="fa-solid fa-dice-d20"></i> Acak Kutipan
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigateTo('todos')" class="wood-panel rounded-2xl p-5 cursor-pointer hover:border-antiqueGold-400 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-antiqueGold-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+              <i class="fa-solid fa-note-sticky"></i>
+            </span>
+            <span class="text-xs font-cinzel text-parchment-400">Mantra Tugas</span>
+          </div>
+          <h3 id="stat-todos-count" class="font-cinzel font-bold text-2xl text-parchment-50">0 Tugas</h3>
+          <p id="stat-todos-urgent" class="text-xs text-rose-300 mt-1">0 N.E.W.T Level Mendesak</p>
+        </div>
+
+        <div onclick="navigateTo('pomodoro')" class="wood-panel rounded-2xl p-5 cursor-pointer hover:border-antiqueGold-400 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
+              <i class="fa-solid fa-train"></i>
+            </span>
+            <span class="text-xs font-cinzel text-parchment-400">Perjalanan Sihir</span>
+          </div>
+          <h3 id="stat-pomodoro-sessions" class="font-cinzel font-bold text-2xl text-parchment-50">0 Sesi</h3>
+          <p id="stat-pomodoro-mins" class="text-xs text-emerald-300 mt-1">0 Menit Fokus Total</p>
+        </div>
+
+        <div onclick="navigateTo('planner')" class="wood-panel rounded-2xl p-5 cursor-pointer hover:border-antiqueGold-400 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
+              <i class="fa-solid fa-chess-rook"></i>
+            </span>
+            <span class="text-xs font-cinzel text-parchment-400">Daily Quest</span>
+          </div>
+          <h3 id="stat-planner-blocks" class="font-cinzel font-bold text-2xl text-parchment-50">0 Blok</h3>
+          <p id="stat-daily-quest-preview" class="text-xs text-sky-300 mt-1 truncate">Belum ada misi utama</p>
+        </div>
+
+        <div onclick="navigateTo('library')" class="wood-panel rounded-2xl p-5 cursor-pointer hover:border-antiqueGold-400 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </span>
+            <span class="text-xs font-cinzel text-parchment-400">Perpustakaan</span>
+          </div>
+          <h3 id="stat-books-count" class="font-cinzel font-bold text-2xl text-parchment-50">0 Buku</h3>
+          <p id="stat-shelves-count" class="text-xs text-purple-300 mt-1">Tersimpan di 0 Rak</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Preview Split: Urgent Notes & Today's Quest -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="wood-panel rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-cinzel font-bold text-lg text-antiqueGold-300 flex items-center gap-2">
+              <i class="fa-solid fa-thumbtack"></i> Catatan Sticky Terbaru
+            </h3>
+            <button onclick="navigateTo('todos')" class="text-xs text-antiqueGold-400 hover:underline">Lihat Papan &rarr;</button>
+          </div>
+          <div id="dash-notes-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="parchment-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel font-bold text-lg text-mahogany-950 flex items-center gap-2">
+                <i class="fa-solid fa-dragon text-antiqueGold-600"></i> Daily Magical Quest
+              </h3>
+              <button onclick="navigateTo('planner')" class="text-xs font-semibold text-mahogany-700 hover:underline">Buka Planner &rarr;</button>
+            </div>
+            <p class="text-xs text-mahogany-700 mb-3">Tujuan utama yang wajib ditaklukkan hari ini:</p>
+            <div class="p-4 rounded-xl bg-parchment-50 border border-antiqueGold-500/50 mb-4">
+              <p id="dash-quest-text" class="font-playfair font-semibold text-base text-mahogany-900 italic">
+                "Menyelesaikan bab Ramuan Tingkat Lanjut & latihan soal."
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-mahogany-700 pt-3 border-t border-mahogany-700/15">
+            <span><i class="fa-solid fa-hat-wizard mr-1"></i> Spesialisasi: <strong id="dash-specialty-label">Ramuan (Potions)</strong></span>
+            <span class="font-cinzel font-bold text-antiqueGold-600">Hogwarts Term</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MAGICAL TO-DO LIST (STICKY NOTES) ==================== -->
+    <section id="view-todos" class="view-section hidden space-y-6">
+      <div class="wood-panel rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-cinzel font-bold text-2xl text-antiqueGold-300 flex items-center gap-2.5">
+            <i class="fa-solid fa-scroll"></i> Papan Pengumuman Sticky Notes
+          </h2>
+          <p class="text-sm text-parchment-300 mt-1">
+            Prioritas otomatis ditentukan oleh warna tinta di dalam catatan tempel pastel.
+          </p>
+        </div>
+        <!-- Priority Ink Legend -->
+        <div class="flex flex-wrap gap-2 text-xs bg-mahogany-950/70 p-3 rounded-xl border border-antiqueGold-500/20">
+          <span class="px-2.5 py-1 rounded-lg bg-pastel-pink text-red-900 font-bold border border-red-900/20">
+            ● Tinta Merah Marun: N.E.W.T (Mendesak)
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-pastel-blue text-blue-950 font-bold border border-blue-950/20">
+            ● Tinta Biru Tua: O.W.L (Penting)
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-pastel-sage text-emerald-950 font-bold border border-emerald-950/20">
+            ● Tinta Hijau Tua: Harian (Santai)
+          </span>
+        </div>
+      </div>
+
+      <!-- Add / Edit Sticky Note Form -->
+      <div class="parchment-card rounded-2xl p-5">
+        <form id="sticky-form" onsubmit="saveStickyNote(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <input type="hidden" id="note-edit-id" value="" />
+          
+          <div class="md:col-span-5">
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Isi Catatan / Mantra Tugas</label>
+            <input type="text" id="note-text" required placeholder="Contoh: Rangkum bab Sejarah Sihir Abad ke-18..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm focus:outline-none focus:border-antiqueGold-600" />
+          </div>
+
+          <div class="md:col-span-3">
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Warna Tinta (Otomatis Prioritas)</label>
+            <select id="note-ink" class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-medium focus:outline-none">
+              <option value="maroon">Tinta Merah Marun (N.E.W.T Level)</option>
+              <option value="navy">Tinta Biru Tua (O.W.L Level)</option>
+              <option value="forest">Tinta Hijau Tua (Tugas Harian)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Kertas Pastel</label>
+            <select id="note-paper" class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm focus:outline-none">
+              <option value="yellow">Kuning Pastel</option>
+              <option value="blue">Biru Muda</option>
+              <option value="sage">Hijau Sage</option>
+              <option value="pink">Merah Muda</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2 flex gap-2">
+            <button type="submit" id="note-submit-btn" class="magical-btn w-full py-2.5 px-4 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel font-bold text-xs tracking-wider">
+              <i class="fa-solid fa-feather mr-1"></i> Tempel
+            </button>
+            <button type="button" id="note-cancel-btn" onclick="resetStickyForm()" class="hidden py-2.5 px-3 rounded-xl bg-mahogany-700/20 text-mahogany-900 text-xs font-bold">
+              Batal
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterNotes('all')" data-filter="all" class="note-filter-btn px-3.5 py-1.5 rounded-full text-xs font-cinzel font-bold bg-antiqueGold-500 text-mahogany-950">Semua</button>
+          <button onclick="filterNotes('maroon')" data-filter="maroon" class="note-filter-btn px-3.5 py-1.5 rounded-full text-xs font-cinzel font-bold bg-mahogany-800 text-parchment-200">N.E.W.T Level</button>
+          <button onclick="filterNotes('navy')" data-filter="navy" class="note-filter-btn px-3.5 py-1.5 rounded-full text-xs font-cinzel font-bold bg-mahogany-800 text-parchment-200">O.W.L Level</button>
+          <button onclick="filterNotes('forest')" data-filter="forest" class="note-filter-btn px-3.5 py-1.5 rounded-full text-xs font-cinzel font-bold bg-mahogany-800 text-parchment-200">Tugas Harian</button>
+        </div>
+        <button onclick="clearCompletedNotes()" class="text-xs text-parchment-300 hover:text-antiqueGold-300 underline">
+          <i class="fa-solid fa-broom mr-1"></i> Bersihkan yang Selesai
+        </button>
+      </div>
+
+      <!-- Wooden Corkboard Grid -->
+      <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#472b1d] via-[#362015] to-[#26160e] border-4 border-[#633e2b] shadow-2xl min-h-[360px]">
+        <div id="sticky-board" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Sticky Notes Rendered Here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DUAL-MODE WIZARDING POMODORO ==================== -->
+    <section id="view-pomodoro" class="view-section hidden space-y-6">
+      <div class="wood-panel rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-cinzel font-bold text-2xl text-antiqueGold-300 flex items-center gap-2.5">
+            <i class="fa-solid fa-hourglass-half"></i> Dual-Mode Wizarding Pomodoro
+          </h2>
+          <p class="text-sm text-parchment-300 mt-1">Pilih suasana lokasi sihir atau lakukan perjalanan kereta/sapu terbang berhadiah tiket!</p>
+        </div>
+        <!-- Mode Switcher -->
+        <div class="inline-flex p-1.5 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30">
+          <button id="btn-mode-a" onclick="switchPomodoroMode('A')" class="px-4 py-2 rounded-lg font-cinzel text-xs font-bold bg-antiqueGold-500 text-mahogany-950 transition">
+            <i class="fa-solid fa-landmark mr-1.5"></i> Mode A: Study Locations
+          </button>
+          <button id="btn-mode-b" onclick="switchPomodoroMode('B')" class="px-4 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-300 hover:text-antiqueGold-300 transition">
+            <i class="fa-solid fa-train-subway mr-1.5"></i> Mode B: Magical Journey
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE A: WIZARDING STUDY LOCATIONS -->
+      <div id="pomodoro-mode-a" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Visual Location Backdrop & Timer -->
+        <div id="location-backdrop" class="lg:col-span-7 rounded-2xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between min-h-[420px] border border-antiqueGold-500/40 shadow-2xl transition-all duration-500"
+             style="background: linear-gradient(135deg, rgba(26,15,10,0.82), rgba(56,34,24,0.88));">
+          <!-- Decorative Ambient Overlay -->
+          <div class="flex items-center justify-between z-10">
+            <span id="loc-badge" class="px-3.5 py-1.5 rounded-full bg-mahogany-950/80 text-antiqueGold-300 border border-antiqueGold-500/40 font-cinzel text-xs">
+              <i class="fa-solid fa-book-open mr-1.5"></i> Perpustakaan Hogwarts
+            </span>
+            <span id="pomo-a-phase" class="px-3 py-1 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs font-semibold">
+              Sesi Fokus
+            </span>
+          </div>
+
+          <!-- Center Clock -->
+          <div class="text-center my-8 z-10">
+            <p id="loc-ambience-desc" class="font-crimson italic text-lg text-parchment-200 mb-3">
+              "Suara gemerisik halaman perkamen tua dan goresan pena bulu Madam Pince."
+            </p>
+            <div id="pomo-a-display" class="font-cinzel font-extrabold text-6xl sm:text-7xl text-parchment-50 tracking-widest drop-shadow-[0_4px_18px_rgba(226,189,86,0.45)]">
+              25:00
+            </div>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button id="pomo-a-start" onclick="toggleTimerA()" class="magical-btn px-6 py-3 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel font-bold text-sm flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> <span>Mulai Fokus</span>
+              </button>
+              <button onclick="resetTimerA()" class="px-4 py-3 rounded-xl bg-mahogany-950/80 text-parchment-200 border border-antiqueGold-500/30 font-cinzel text-xs font-bold hover:text-antiqueGold-300">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Location Selector Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 z-10">
+            <button onclick="selectStudyLocation('library')" data-loc="library" class="loc-btn p-2.5 rounded-xl bg-antiqueGold-500/25 border border-antiqueGold-400 text-left transition">
+              <p class="font-cinzel font-bold text-xs text-antiqueGold-300">Perpustakaan</p>
+              <p class="text-[10px] text-parchment-300">Hogwarts Library</p>
+            </button>
+            <button onclick="selectStudyLocation('common')" data-loc="common" class="loc-btn p-2.5 rounded-xl bg-mahogany-950/75 border border-antiqueGold-500/20 text-left hover:border-antiqueGold-400 transition">
+              <p class="font-cinzel font-bold text-xs text-parchment-100">Common Room</p>
+              <p class="text-[10px] text-parchment-300">Perapian Hangat</p>
+            </button>
+            <button onclick="selectStudyLocation('broomsticks')" data-loc="broomsticks" class="loc-btn p-2.5 rounded-xl bg-mahogany-950/75 border border-antiqueGold-500/20 text-left hover:border-antiqueGold-400 transition">
+              <p class="font-cinzel font-bold text-xs text-parchment-100">Three Broomsticks</p>
+              <p class="text-[10px] text-parchment-300">Kedai Butterbeer</p>
+            </button>
+            <button onclick="selectStudyLocation('blacklake')" data-loc="blacklake" class="loc-btn p-2.5 rounded-xl bg-mahogany-950/75 border border-antiqueGold-500/20 text-left hover:border-antiqueGold-400 transition">
+              <p class="font-cinzel font-bold text-xs text-parchment-100">Tepi Black Lake</p>
+              <p class="text-[10px] text-parchment-300">Angin Danau Tenang</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Timer Settings Card -->
+        <div class="lg:col-span-5 parchment-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-cinzel font-bold text-lg text-mahogany-950 border-b border-mahogany-700/20 pb-3 mb-4">
+              <i class="fa-solid fa-sliders text-antiqueGold-600 mr-2"></i> Kustomisasi Jam Pasir
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Durasi Fokus (Menit)</label>
+                <input type="number" id="custom-focus-mins" value="25" min="1" max="120" onchange="applyCustomTimerA()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Durasi Istirahat (Menit)</label>
+                <input type="number" id="custom-break-mins" value="5" min="1" max="60" onchange="applyCustomTimerA()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 font-semibold" />
+              </div>
+              <div class="pt-2">
+                <p class="text-xs font-cinzel font-bold text-mahogany-900 mb-2">Preset Mantra Cepat:</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setPresetA(25,5)" class="py-2 rounded-lg bg-parchment-200 hover:bg-antiqueGold-300 text-mahogany-950 text-xs font-bold border border-mahogany-700/20">25 / 5m</button>
+                  <button onclick="setPresetA(50,10)" class="py-2 rounded-lg bg-parchment-200 hover:bg-antiqueGold-300 text-mahogany-950 text-xs font-bold border border-mahogany-700/20">50 / 10m</button>
+                  <button onclick="setPresetA(90,15)" class="py-2 rounded-lg bg-parchment-200 hover:bg-antiqueGold-300 text-mahogany-950 text-xs font-bold border border-mahogany-700/20">90 / 15m</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-mahogany-900 text-parchment-100">
+            <p class="text-xs font-cinzel text-antiqueGold-300 mb-1"><i class="fa-solid fa-volume-high mr-1"></i> Efek Suara Lonceng Sihir</p>
+            <p class="text-[11px] text-parchment-300">Lonceng kristal otomatis berbunyi lembut saat waktu fokus atau istirahat berakhir.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: HOGWARTS EXPRESS & BROOMSTICK FLIGHT -->
+      <div id="pomodoro-mode-b" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Route Configuration -->
+          <div class="lg:col-span-5 parchment-card rounded-2xl p-6 space-y-4">
+            <h3 class="font-cinzel font-bold text-lg text-mahogany-950 border-b border-mahogany-700/20 pb-3">
+              <i class="fa-solid fa-ticket text-antiqueGold-600 mr-2"></i> Rencanakan Perjalanan Sihir
+            </h3>
+
+            <div>
+              <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Moda Transportasi Sihir</label>
+              <select id="journey-vehicle" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+                <option value="Hogwarts Express (Platform 9¾)">🚂 Hogwarts Express (Platform 9¾)</option>
+                <option value="Nimbus 2001 Broomstick">🧹 Sapu Terbang Nimbus 2001</option>
+                <option value="Kereta Kuda Terbang Beauxbatons">🐎 Kereta Kuda Abraxan Beauxbatons</option>
+                <option value="Kapal Hantu Durmstrang">⛵ Kapal Bawah Air Durmstrang</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Rute Destinasi Perjalanan</label>
+              <select id="journey-route" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+                <option value="King's Cross Station → Hogwarts Castle">King's Cross Station &rarr; Hogwarts Castle</option>
+                <option value="Hogsmeade → Akademi Sihir Beauxbatons">Hogsmeade &rarr; Akademi Sihir Beauxbatons</option>
+                <option value="Hogwarts → Institut Durmstrang">Hogwarts &rarr; Institut Durmstrang</option>
+                <option value="Diagon Alley → Kementerian Sihir">Diagon Alley &rarr; Kementerian Sihir</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Total Durasi Perjalanan</label>
+                <select id="journey-total-mins" onchange="calculateJourneySegments()" class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+                  <option value="60">1 Jam (60 Menit)</option>
+                  <option value="120" selected>2 Jam (120 Menit)</option>
+                  <option value="180">3 Jam (180 Menit)</option>
+                  <option value="240">4 Jam (240 Menit)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Durasi per Sesi Fokus</label>
+                <select id="journey-session-mins" onchange="calculateJourneySegments()" class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+                  <option value="25">25 Menit / Sesi</option>
+                  <option value="30" selected>30 Menit / Sesi</option>
+                  <option value="45">45 Menit / Sesi</option>
+                  <option value="60">60 Menit / Sesi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-parchment-200/80 border border-mahogany-700/20 text-xs text-mahogany-900">
+              <p class="font-bold"><i class="fa-solid fa-route mr-1 text-antiqueGold-600"></i> Pembagian Otomatis:</p>
+              <p id="journey-plan-summary" class="mt-1">Perjalanan 120 menit dibagi menjadi <strong>4 sesi fokus</strong> (masing-masing 30 menit).</p>
+            </div>
+          </div>
+
+          <!-- Active Journey Progress & Boarding Pass Generator -->
+          <div class="lg:col-span-7 wood-panel rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-antiqueGold-500/20 text-antiqueGold-300 border border-antiqueGold-400/40 font-cinzel text-xs">
+                  <i class="fa-solid fa-compass mr-1"></i> Kokpit Perjalanan
+                </span>
+                <span id="journey-session-badge" class="text-xs font-cinzel text-parchment-200">
+                  Sesi 1 dari 4
+                </span>
+              </div>
+
+              <!-- Progress Track -->
+              <div class="my-5">
+                <div class="flex justify-between text-xs text-parchment-300 mb-2 font-cinzel">
+                  <span id="journey-origin-label">King's Cross</span>
+                  <span id="journey-dest-label">Hogwarts</span>
+                </div>
+                <div class="w-full h-3 bg-mahogany-950 rounded-full overflow-hidden border border-antiqueGold-500/30 relative">
+                  <div id="journey-progress-bar" class="h-full bg-gradient-to-r from-antiqueGold-600 via-antiqueGold-400 to-amber-200 w-0 transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <!-- Journey Timer Display -->
+              <div class="text-center my-6">
+                <div id="pomo-b-display" class="font-cinzel font-extrabold text-5xl sm:text-6xl text-parchment-50 tracking-widest">
+                  30:00
+                </div>
+                <p id="journey-status-text" class="text-xs text-antiqueGold-300 mt-2 font-crimson italic text-base">
+                  Siap berangkat dari peron! Selesaikan semua sesi untuk mencetak Tiket Perjalanan Sihir.
+                </p>
+              </div>
+            </div>
+
+            <!-- Controls & Instant Complete Simulation for Testing -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-antiqueGold-500/20">
+              <button id="pomo-b-start" onclick="toggleTimerB()" class="magical-btn px-5 py-3 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel font-bold text-xs flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> <span>Berangkat Sekarang</span>
+              </button>
+              <button onclick="resetTimerB()" class="px-4 py-3 rounded-xl bg-mahogany-950 text-parchment-200 border border-antiqueGold-500/30 font-cinzel text-xs font-bold">
+                Reset
+              </button>
+              <button onclick="completeJourneyInstantly()" class="px-4 py-3 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 font-cinzel text-xs font-bold" title="Selesaikan perjalanan dan cetak tiket sekarang">
+                <i class="fa-solid fa-wand-sparkles mr-1"></i> Selesaikan & Cetak Tiket
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Boarding Pass Preview & PNG Export -->
+        <div id="boarding-pass-section" class="parchment-card rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <div>
+              <h3 class="font-cinzel font-bold text-lg text-mahogany-950">
+                <i class="fa-solid fa-ticket-simple text-antiqueGold-600 mr-2"></i> Tiket Perjalanan Sihir (Boarding Pass)
+              </h3>
+              <p class="text-xs text-mahogany-700">Tiket resmi ini otomatis diperbarui saat perjalanan selesai dan siap diunduh sebagai PNG.</p>
+            </div>
+            <button onclick="downloadTicketPNG()" class="magical-btn px-5 py-2.5 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel font-bold text-xs flex items-center gap-2 self-start">
+              <i class="fa-solid fa-download"></i> Unduh Tiket (PNG)
+            </button>
+          </div>
+          <div class="overflow-x-auto flex justify-center bg-mahogany-950/10 p-4 rounded-xl border border-mahogany-700/20">
+            <canvas id="ticket-canvas" width="760" height="270" class="rounded-xl shadow-xl max-w-full h-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TIME-BLOCKING PLANNER ==================== -->
+    <section id="view-planner" class="view-section hidden space-y-6">
+      <!-- Daily Magical Quest Top Banner -->
+      <div class="parchment-card rounded-2xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label class="block text-xs font-cinzel font-extrabold uppercase tracking-wider text-antiqueGold-600 mb-1">
+              <i class="fa-solid fa-dragon mr-1"></i> Daily Magical Quest / Tujuan Utama Hari Ini
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="daily-quest-input" placeholder="Tulis misi belajar terpentingmu hari ini..."
+                class="flex-1 px-4 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 font-playfair font-semibold text-base focus:outline-none focus:border-antiqueGold-600" />
+              <button onclick="saveDailyQuest()" class="magical-btn px-5 py-2.5 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel font-bold text-xs">
+                <i class="fa-solid fa-feather-pointed mr-1"></i> Tetapkan Misi
+              </button>
+            </div>
+          </div>
+
+          <!-- Calendar View Switcher (Daily / Weekly / Monthly) -->
+          <div class="flex items-center gap-1.5 bg-mahogany-900 p-1.5 rounded-xl self-start md:self-end">
+            <button onclick="switchPlannerTab('daily')" data-ptab="daily" class="ptab-btn px-3.5 py-2 rounded-lg font-cinzel text-xs font-bold bg-antiqueGold-500 text-mahogany-950">Daily</button>
+            <button onclick="switchPlannerTab('weekly')" data-ptab="weekly" class="ptab-btn px-3.5 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-200">Weekly</button>
+            <button onclick="switchPlannerTab('monthly')" data-ptab="monthly" class="ptab-btn px-3.5 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-200">Monthly</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY TIME-BLOCKING VIEW -->
+      <div id="planner-daily" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Add Time Block Form -->
+        <div class="lg:col-span-4 wood-panel rounded-2xl p-6 space-y-4 self-start">
+          <h3 class="font-cinzel font-bold text-lg text-antiqueGold-300 border-b border-antiqueGold-500/20 pb-3">
+            <i class="fa-solid fa-clock mr-2"></i> Tambah Blok Waktu
+          </h3>
+          <form onsubmit="addTimeBlock(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-cinzel text-parchment-200 mb-1">Tanggal Jadwal</label>
+              <input type="date" id="tb-date" required class="w-full px-3.5 py-2 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30 text-parchment-100 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-cinzel text-parchment-200 mb-1">Jam Mulai</label>
+                <select id="tb-start" class="w-full px-3 py-2 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30 text-parchment-100 text-sm"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-cinzel text-parchment-200 mb-1">Durasi (Jam)</label>
+                <select id="tb-duration" class="w-full px-3 py-2 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30 text-parchment-100 text-sm">
+                  <option value="1">1 Jam</option>
+                  <option value="2">2 Jam</option>
+                  <option value="3">3 Jam</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-cinzel text-parchment-200 mb-1">Mata Pelajaran / Kegiatan</label>
+              <input type="text" id="tb-title" required placeholder="Contoh: Ramuan (Kimia Organik)"
+                class="w-full px-3.5 py-2 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30 text-parchment-100 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-cinzel text-parchment-200 mb-1">Warna Blok Asrama / Kategori</label>
+              <select id="tb-color" class="w-full px-3.5 py-2 rounded-xl bg-mahogany-950 border border-antiqueGold-500/30 text-parchment-100 text-sm">
+                <option value="crimson">Merah Gryffindor (Fokus Utama)</option>
+                <option value="emerald">Hijau Slytherin (Riset & Analisis)</option>
+                <option value="sapphire">Biru Ravenclaw (Membaca & Teori)</option>
+                <option value="amber">Emas Hufflepuff (Latihan & Istirahat)</option>
+              </select>
+            </div>
+            <button type="submit" class="magical-btn w-full py-3 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel font-bold text-xs">
+              <i class="fa-solid fa-plus mr-1"></i> Jadwalkan Blok Waktu
+            </button>
+          </form>
+        </div>
+
+        <!-- Hourly Timeline Grid (06:00 - 22:00) -->
+        <div class="lg:col-span-8 parchment-card rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-mahogany-700/20 pb-3 mb-4">
+            <h3 class="font-cinzel font-bold text-lg text-mahogany-950">
+              Jadwal Time-Blocking Harian
+            </h3>
+            <input type="date" id="daily-view-date" onchange="renderDailyTimeline()" class="px-3 py-1.5 rounded-lg bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-xs font-bold" />
+          </div>
+          <div id="hourly-timeline" class="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+            <!-- Hourly slots 06:00 - 22:00 populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEKLY VIEW -->
+      <div id="planner-weekly" class="hidden parchment-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-cinzel font-bold text-lg text-mahogany-950">Ikhtisar Mingguan (Weekly Study Board)</h3>
+          <span class="text-xs text-mahogany-700 font-medium">7 Hari Ke Depan</span>
+        </div>
+        <div id="weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- MONTHLY VIEW -->
+      <div id="planner-monthly" class="hidden parchment-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="monthly-header-title" class="font-cinzel font-bold text-lg text-mahogany-950">Kalender Akademik Hogwarts</h3>
+          <div class="flex gap-2">
+            <button onclick="changeMonth(-1)" class="px-3 py-1.5 rounded-lg bg-mahogany-900 text-antiqueGold-300 text-xs font-bold">&larr;</button>
+            <button onclick="changeMonth(1)" class="px-3 py-1.5 rounded-lg bg-mahogany-900 text-antiqueGold-300 text-xs font-bold">&rarr;</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-cinzel font-bold text-mahogany-800 mb-2">
+          <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+        </div>
+        <div id="monthly-grid" class="grid grid-cols-7 gap-1.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: HOGWARTS LIBRARY BOOKSHELF ==================== -->
+    <section id="view-library" class="view-section hidden space-y-6">
+      <div class="wood-panel rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-cinzel font-bold text-2xl text-antiqueGold-300 flex items-center gap-2.5">
+            <i class="fa-solid fa-book-journal-whills"></i> Hogwarts Library Bookshelf
+          </h2>
+          <p class="text-sm text-parchment-300 mt-1">Simpan catatan, PDF, atau tautan materi digital sebagai deretan buku kuno di atas rak kayu.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openShelfModal()" class="magical-btn px-4 py-2.5 rounded-xl bg-mahogany-800 text-antiqueGold-300 border border-antiqueGold-500/40 font-cinzel text-xs font-bold">
+            <i class="fa-solid fa-folder-plus mr-1"></i> + Rak Pelajaran
+          </button>
+          <button onclick="openBookModal()" class="magical-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel text-xs font-bold">
+            <i class="fa-solid fa-book-medical mr-1"></i> + Simpan Buku Materi
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Add Shelf Bar (Hidden by default) -->
+      <div id="add-shelf-box" class="hidden parchment-card rounded-2xl p-5">
+        <form onsubmit="createNewShelf(event)" class="flex flex-col sm:flex-row gap-3 items-end">
+          <div class="flex-1 w-full">
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Nama Rak / Kategori Mata Pelajaran</label>
+            <input type="text" id="new-shelf-name" required placeholder="Contoh: Rak Astronomi & Fisika"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel text-xs font-bold">Buat Rak</button>
+            <button type="button" onclick="document.getElementById('add-shelf-box').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-mahogany-700/20 text-mahogany-900 text-xs font-bold">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Inline Add Book Form (Hidden by default) -->
+      <div id="add-book-box" class="hidden parchment-card rounded-2xl p-5">
+        <h3 class="font-cinzel font-bold text-base text-mahogany-950 mb-3">Tambahkan Manuskrip / File Materi ke Rak</h3>
+        <form onsubmit="createNewBook(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Pilih Rak</label>
+            <select id="book-shelf-select" required class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Judul Buku / Materi</label>
+            <input type="text" id="book-title" required placeholder="Contoh: Rumus Kalkulus Dasar"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Upload File Materi (PDF/Dokumen/Gambar)</label>
+            <input type="file" id="book-file" onchange="handleBookFileSelect(event)"
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.png,.jpg,.jpeg"
+              class="w-full px-3 py-2 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-xs file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-cinzel file:font-bold file:bg-mahogany-900 file:text-antiqueGold-300 hover:file:bg-mahogany-800 cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Atau Tautan URL (Opsional)</label>
+            <input type="url" id="book-url" placeholder="https://..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Warna Sampul Buku</label>
+            <select id="book-color" class="w-full px-3 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm">
+              <option value="#7f1d1d">Merah Marun Klasik</option>
+              <option value="#14532d">Hijau Zamrud Tua</option>
+              <option value="#1e3a8a">Biru Tengah Malam</option>
+              <option value="#581c87">Ungu Mistis</option>
+              <option value="#78350f">Cokelat Kulit Kuno</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Ringkasan / Catatan Isi Buku</label>
+            <input type="text" id="book-notes" placeholder="Catatan singkat atau poin penting di dalam materi ini..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel text-xs font-bold">Simpan Buku</button>
+            <button type="button" onclick="cancelAddBook()" class="py-2.5 px-3 rounded-xl bg-mahogany-700/20 text-mahogany-900 text-xs font-bold">Batal</button>
+          </div>
+        </form>
+        <p id="book-file-status" class="text-[11px] text-mahogany-800 mt-2 hidden"></p>
+      </div>
+
+      <!-- Bookshelves Container -->
+      <div id="bookshelves-container" class="space-y-8">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Book Reader / Inspector Modal -->
+      <div id="book-reader-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+        <div class="parchment-card rounded-2xl max-w-2xl w-full p-6 space-y-4 relative border-2 border-antiqueGold-500 max-h-[90vh] overflow-y-auto">
+          <button onclick="closeBookReader()" class="absolute top-4 right-4 text-mahogany-800 hover:text-mahogany-950 text-lg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="flex items-center gap-3">
+            <span id="reader-book-icon" class="w-11 h-11 rounded-xl bg-mahogany-900 text-antiqueGold-300 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-book-open"></i>
+            </span>
+            <div>
+              <span id="reader-shelf-tag" class="text-[11px] font-cinzel uppercase tracking-wider text-antiqueGold-600 font-bold">Rak</span>
+              <h3 id="reader-book-title" class="font-cinzel font-bold text-xl text-mahogany-950">Judul Buku</h3>
+            </div>
+          </div>
+          <div id="reader-file-badge" class="hidden px-3.5 py-2 rounded-xl bg-parchment-200/80 border border-antiqueGold-500/50 flex items-center justify-between text-xs text-mahogany-950">
+            <span class="font-semibold flex items-center gap-2"><i class="fa-solid fa-file-lines text-antiqueGold-600"></i> <span id="reader-file-name">dokumen.pdf</span></span>
+            <span id="reader-file-size" class="text-mahogany-700 font-mono text-[11px]"></span>
+          </div>
+          <div id="reader-file-preview" class="hidden rounded-xl overflow-hidden border border-mahogany-700/25 bg-parchment-50">
+            <!-- Inline preview for PDF/Image/Text files -->
+          </div>
+          <div class="p-4 rounded-xl bg-parchment-50 border border-mahogany-700/20">
+            <p class="text-xs font-cinzel font-bold text-mahogany-800 mb-1">Catatan & Isi Manuskrip:</p>
+            <p id="reader-book-notes" class="text-sm text-mahogany-900 whitespace-pre-line leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div class="flex flex-wrap gap-2">
+              <a id="reader-book-download" href="#" download="" class="hidden magical-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel text-xs font-bold inline-flex items-center gap-2">
+                <i class="fa-solid fa-download"></i> Unduh / Buka File
+              </a>
+              <a id="reader-book-link" href="#" target="_blank" rel="noopener noreferrer" class="magical-btn px-4 py-2.5 rounded-xl bg-mahogany-900 text-antiqueGold-300 font-cinzel text-xs font-bold inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tautan Materi
+              </a>
+            </div>
+            <button id="reader-delete-btn" class="px-4 py-2.5 rounded-xl bg-red-900/15 hover:bg-red-900/25 text-red-900 font-cinzel text-xs font-bold">
+              <i class="fa-solid fa-trash mr-1"></i> Hapus Buku
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: WIZARDING STUDENT ID CARD GENERATOR ==================== -->
+    <section id="view-idcard" class="view-section hidden space-y-6">
+      <div class="wood-panel rounded-2xl p-6">
+        <h2 class="font-cinzel font-bold text-2xl text-antiqueGold-300 flex items-center gap-2.5">
+          <i class="fa-solid fa-id-card"></i> Wizarding Student ID Card Generator
+        </h2>
+        <p class="text-sm text-parchment-300 mt-1">
+          Rancang kartu identitas penyihirmu, temukan filosofi kekuatan sihirmu, dan unduh sebagai gambar (PNG).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Customization Form -->
+        <div class="lg:col-span-5 parchment-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-cinzel font-bold text-lg text-mahogany-950 border-b border-mahogany-700/20 pb-3">
+            Data Identitas Penyihir
+          </h3>
+
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Nama Lengkap Penyihir</label>
+            <input type="text" id="id-name-input" value="Kala Aurelia" oninput="updateStudentID()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Pilih Asrama Hogwarts</label>
+            <select id="id-house-input" onchange="updateStudentID()" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+              <option value="Gryffindor">🦁 Gryffindor (Merah Marun & Emas)</option>
+              <option value="Slytherin">🐍 Slytherin (Hijau Zamrud & Perak)</option>
+              <option value="Ravenclaw">🦅 Ravenclaw (Biru Safir & Perunggu)</option>
+              <option value="Hufflepuff">🦡 Hufflepuff (Kuning Kenari & Hitam)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Avatar Ilustrasi Penyihir</label>
+            <div class="grid grid-cols-4 gap-2" id="avatar-selector">
+              <button type="button" onclick="selectAvatar('witch1')" data-av="witch1" class="av-btn p-2.5 rounded-xl bg-antiqueGold-300 border-2 border-mahogany-900 text-2xl text-center">🧙‍♀️</button>
+              <button type="button" onclick="selectAvatar('wizard1')" data-av="wizard1" class="av-btn p-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-2xl text-center">🧙‍♂️</button>
+              <button type="button" onclick="selectAvatar('owl')" data-av="owl" class="av-btn p-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-2xl text-center">🦉</button>
+              <button type="button" onclick="selectAvatar('phoenix')" data-av="phoenix" class="av-btn p-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-2xl text-center">🦅</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-cinzel font-bold text-mahogany-900 mb-1">Kekuatan Sihir / Spesialisasi</label>
+            <select id="id-specialty-input" onchange="updateStudentID()" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-mahogany-950 text-sm font-semibold">
+              <option value="Potions">🧪 Ramuan (Potions)</option>
+              <option value="Charms">✨ Mantra (Charms)</option>
+              <option value="DADA">🛡️ Pertahanan Terhadap Ilmu Hitam (D.A.D.A)</option>
+              <option value="Astronomy">🔭 Astronomi (Astronomy)</option>
+              <option value="Transfiguration">🪄 Transfigurasi (Transfiguration)</option>
+            </select>
+          </div>
+
+          <!-- Philosophy Box -->
+          <div class="p-4 rounded-xl bg-parchment-200/80 border border-antiqueGold-500/50">
+            <p class="text-[11px] font-cinzel font-bold uppercase tracking-wider text-antiqueGold-600 mb-1">
+              Makna & Filosofi Kekuatan:
+            </p>
+            <p id="id-philosophy-preview" class="text-xs text-mahogany-950 leading-relaxed font-crimson italic text-base">
+              Spesialisasi Ramuan melambangkan ketelitian, kesabaran, dan kecerdasan analitis dalam meracik solusi.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Canvas Preview & Download -->
+        <div class="lg:col-span-7 wood-panel rounded-2xl p-6 flex flex-col items-center justify-between">
+          <div class="w-full flex items-center justify-between mb-4">
+            <span class="text-xs font-cinzel text-antiqueGold-300"><i class="fa-solid fa-eye mr-1"></i> Pratinjau Kartu Resmi</span>
+            <button onclick="downloadStudentIDPNG()" class="magical-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-antiqueGold-400 to-antiqueGold-600 text-mahogany-950 font-cinzel font-bold text-xs flex items-center gap-2">
+              <i class="fa-solid fa-download"></i> Unduh Kartu ID (PNG)
+            </button>
+          </div>
+
+          <div class="w-full flex justify-center items-center py-4 overflow-x-auto">
+            <canvas id="student-id-canvas" width="640" height="390" class="rounded-2xl shadow-2xl max-w-full h-auto"></canvas>
+          </div>
+
+          <p class="text-xs text-parchment-300 text-center mt-2">
+            Perubahan nama & asrama otomatis tersinkronisasi dengan Aula Utama dan Tiket Perjalanan Sihir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== STATE & LOCALSTORAGE MANAGEMENT ====================
+    const STORAGE_KEY = 'kala_stuff_wizarding_v1';
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Kala Aurelia',
+        house: 'Gryffindor',
+        avatar: 'witch1',
+        specialty: 'Potions'
+      },
+      notes: [
+        {
+          id: 'n1',
+          text: 'Menyelesaikan esai Pertahanan Terhadap Ilmu Hitam sebelum tengah malam',
+          ink: 'maroon',
+          paper: 'pink',
+          completed: false
+        },
+        {
+          id: 'n2',
+          text: 'Membaca ulang catatan Ramuan Felix Felicis & latihan soal',
+          ink: 'navy',
+          paper: 'blue',
+          completed: false
+        },
+        {
+          id: 'n3',
+          text: 'Merapikan catatan Astronomi dan jadwal belajar mingguan',
+          ink: 'forest',
+          paper: 'sage',
+          completed: true
+        }
+      ],
+      pomodoro: {
+        totalMinutes: 45,
+        completedSessions: 2,
+        lastTicket: {
+          vehicle: "Hogwarts Express (Platform 9¾)",
+          route: "King's Cross Station → Hogwarts Castle",
+          durationMins: 120,
+          date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+        }
+      },
+      planner: {
+        dailyQuest: 'Menaklukkan bab utama pelajaran hari ini dengan fokus penuh tanpa gangguan.',
+        blocks: [
+          { id: 'b1', date: getTodayISO(), startHour: 9, duration: 2, title: 'Sesi Fokus Utama (Teori & Konsep)', color: 'crimson' },
+          { id: 'b2', date: getTodayISO(), startHour: 14, duration: 1, title: 'Latihan Soal & Evaluasi', color: 'sapphire' }
+        ]
+      },
+      library: {
+        shelves: [
+          { id: 's1', name: 'Rak Ramuan & Sains' },
+          { id: 's2', name: 'Rak Sejarah Sihir & Bahasa' }
+        ],
+        books: [
+          {
+            id: 'bk1',
+            shelfId: 's1',
+            title: 'Advanced Potion-Making',
+            url: 'https://scholar.google.com',
+            color: '#7f1d1d',
+            notes: 'Catatan fundamental mengenai reaksi kimia, takaran presisi, dan langkah eksperimen laboratorium.'
+          },
+          {
+            id: 'bk2',
+            shelfId: 's1',
+            title: 'Kalkulus & Logika Sihir',
+            url: 'https://www.khanacademy.org',
+            color: '#1e3a8a',
+            notes: 'Kumpulan rumus turunan, integral, dan pembuktian teorema penting.'
+          },
+          {
+            id: 'bk3',
+            shelfId: 's2',
+            title: 'Hogwarts: A History',
+            url: 'https://www.notion.so',
+            color: '#14532d',
+            notes: 'Ringkasan kronologi sejarah penting, tata bahasa, dan referensi literatur.'
+          }
+        ]
+      }
+    };
+
+    let appState = loadState();
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          pomodoro: { ...DEFAULT_STATE.pomodoro, ...(parsed.pomodoro || {}) },
+          planner: { ...DEFAULT_STATE.planner, ...(parsed.planner || {}) },
+          library: { ...DEFAULT_STATE.library, ...(parsed.library || {}) }
+        };
+      } catch (e) {
+        console.error('Gagal memuat LocalStorage:', e);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateDashboardStats();
+      } catch (e) {
+        console.error('Gagal menyimpan LocalStorage:', e);
+      }
+    }
+
+    // ==================== TOAST NOTIFICATION ====================
+    let toastTimeout;
+    function showToast(title, message) {
+      const toast = document.getElementById('magical-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // ==================== WEB AUDIO API MAGICAL CHIME ====================
+    function playMagicalChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.95);
+        });
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    // ==================== SPA NAVIGATION (MARAUDER'S MAP) ====================
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.nav === viewId) btn.classList.add('active');
+      });
+
+      // Close mobile sidebar if open
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+
+      if (viewId === 'idcard') renderStudentIDCanvas();
+      if (viewId === 'pomodoro') renderTicketCanvas();
+      if (viewId === 'planner') {
+        renderDailyTimeline();
+        renderWeeklyBoard();
+        renderMonthlyCalendar();
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // ==================== FEATURE 6: DAILY WIZARDING MOTIVATION ====================
+    const WIZARDING_QUOTES = [
+      { text: "Kebahagiaan dapat ditemukan bahkan di saat-saat tergelap sekalipun, jika seseorang ingat untuk menyalakan cahaya.", author: "Albus Dumbledore" },
+      { text: "Ketika ragu, pergilah ke perpustakaan. Pengetahuan adalah sihir paling murni yang tak bisa dirampas siapa pun.", author: "Hermione Granger" },
+      { text: "Bukan kemampuan kita yang menunjukkan siapa kita sebenarnya, melainkan pilihan-pilihan kita.", author: "Albus Dumbledore" },
+      { text: "Bekerja keras adalah hal yang penting, tetapi ada hal yang jauh lebih penting: percaya pada dirimu sendiri.", author: "Harry Potter" },
+      { text: "Kecerdasan yang melampaui batas adalah harta karun terbesar bagi seorang penyihir.", author: "Rowena Ravenclaw" },
+      { text: "Setiap mantra besar dimulai dari satu ayunan tongkat yang tekun dan sabar.", author: "Profesor Filius Flitwick" },
+      { text: "Jangan mengasihani mereka yang tertinggal, kasihanilah mereka yang berhenti belajar dan menolak bertumbuh.", author: "Arsip Kebijaksanaan Hogwarts" }
+    ];
+
+    function randomizeQuote() {
+      const random = WIZARDING_QUOTES[Math.floor(Math.random() * WIZARDING_QUOTES.length)];
+      document.getElementById('quote-text').textContent = `"${random.text}"`;
+      document.getElementById('quote-author').textContent = `— ${random.author}`;
+    }
+
+    // ==================== FEATURE 1: MAGICAL TO-DO LIST (STICKY NOTES) ====================
+    let currentNoteFilter = 'all';
+
+    const PAPER_STYLES = {
+      yellow: 'bg-[#fef3c7] border-[#f59e0b]/40',
+      blue: 'bg-[#dbeafe] border-[#3b82f6]/40',
+      sage: 'bg-[#dcfce7] border-[#22c55e]/40',
+      pink: 'bg-[#fce7f3] border-[#ec4899]/40'
+    };
+
+    const INK_META = {
+      maroon: {
+        textClass: 'text-[#7f1d1d]',
+        badge: 'N.E.W.T Level • Sangat Mendesak',
+        badgeBg: 'bg-[#7f1d1d]/10 text-[#7f1d1d]'
+      },
+      navy: {
+        textClass: 'text-[#1e3a8a]',
+        badge: 'O.W.L Level • Penting',
+        badgeBg: 'bg-[#1e3a8a]/10 text-[#1e3a8a]'
+      },
+      forest: {
+        textClass: 'text-[#14532d]',
+        badge: 'Tugas Harian • Santai',
+        badgeBg: 'bg-[#14532d]/10 text-[#14532d]'
+      }
+    };
+
+    function saveStickyNote(e) {
+      e.preventDefault();
+      const editId = document.getElementById('note-edit-id').value;
+      const text = document.getElementById('note-text').value.trim();
+      const ink = document.getElementById('note-ink').value;
+      const paper = document.getElementById('note-paper').value;
+
+      if (!text) return;
+
+      if (editId) {
+        const idx = appState.notes.findIndex(n => n.id === editId);
+        if (idx !== -1) {
+          appState.notes[idx] = { ...appState.notes[idx], text, ink, paper };
+          showToast('Catatan Diperbarui', 'Tinta sihir pada sticky note telah diubah.');
+        }
+      } else {
+        appState.notes.unshift({
+          id: 'note_' + Date.now(),
+          text,
+          ink,
+          paper,
+          completed: false
+        });
+        showToast('Catatan Ditempel', 'Sticky note baru telah dipasang di papan kayu.');
+      }
+
+      resetStickyForm();
+      saveState();
+      renderStickyNotes();
+    }
+
+    function resetStickyForm() {
+      document.getElementById('note-edit-id').value = '';
+      document.getElementById('note-text').value = '';
+      document.getElementById('note-ink').value = 'maroon';
+      document.getElementById('note-paper').value = 'yellow';
+      document.getElementById('note-submit-btn').innerHTML = '<i class="fa-solid fa-feather mr-1"></i> Tempel';
+      document.getElementById('note-cancel-btn').classList.add('hidden');
+    }
+
+    function editStickyNote(id) {
+      const note = appState.notes.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById('note-edit-id').value = note.id;
+      document.getElementById('note-text').value = note.text;
+      document.getElementById('note-ink').value = note.ink;
+      document.getElementById('note-paper').value = note.paper;
+      document.getElementById('note-submit-btn').innerHTML = '<i class="fa-solid fa-check mr-1"></i> Simpan';
+      document.getElementById('note-cancel-btn').classList.remove('hidden');
+      document.getElementById('note-text').focus();
+    }
+
+    function toggleStickyNote(id) {
+      const note = appState.notes.find(n => n.id === id);
+      if (!note) return;
+      note.completed = !note.completed;
+      saveState();
+      renderStickyNotes();
+    }
+
+    function deleteStickyNote(id) {
+      appState.notes = appState.notes.filter(n => n.id !== id);
+      saveState();
+      renderStickyNotes();
+      showToast('Catatan Dihapus', 'Sticky note telah dilepas dari papan.');
+    }
+
+    function clearCompletedNotes() {
+      appState.notes = appState.notes.filter(n => !n.completed);
+      saveState();
+      renderStickyNotes();
+      showToast('Papan Dibersihkan', 'Semua tugas selesai telah dirapikan.');
+    }
+
+    function filterNotes(filter) {
+      currentNoteFilter = filter;
+      document.querySelectorAll('.note-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('bg-mahogany-800', 'text-parchment-200');
+          btn.classList.add('bg-antiqueGold-500', 'text-mahogany-950');
+        } else {
+          btn.classList.add('bg-mahogany-800', 'text-parchment-200');
+          btn.classList.remove('bg-antiqueGold-500', 'text-mahogany-950');
+        }
+      });
+      renderStickyNotes();
+    }
+
+    function renderStickyNotes() {
+      const board = document.getElementById('sticky-board');
+      const filtered = currentNoteFilter === 'all'
+        ? appState.notes
+        : appState.notes.filter(n => n.ink === currentNoteFilter);
+
+      if (filtered.length === 0) {
+        board.innerHTML = `
+          <div class="col-span-full text-center py-12 text-parchment-300/70">
+            <i class="fa-solid fa-wand-sparkles text-3xl mb-2 text-antiqueGold-400"></i>
+            <p class="font-cinzel text-sm">Belum ada catatan tempel pada kategori ini.</p>
+          </div>`;
+        return;
+      }
+
+      const rotations = ['-rotate-1', 'rotate-1', '-rotate-2', 'rotate-2'];
+      board.innerHTML = filtered.map((note, index) => {
+        const paperClass = PAPER_STYLES[note.paper] || PAPER_STYLES.yellow;
+        const inkInfo = INK_META[note.ink] || INK_META.maroon;
+        const rot = rotations[index % rotations.length];
+
+        return `
+          <div class="sticky-note ${paperClass} ${rot} rounded-xl p-5 border-2 flex flex-col justify-between min-h-[190px] relative">
+            <!-- Wax Seal Pin -->
+            <div class="w-4 h-4 rounded-full bg-red-800 border-2 border-amber-300 shadow mx-auto -mt-7 mb-2"></div>
+            
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider mb-2.5 ${inkInfo.badgeBg}">
+                ${inkInfo.badge}
+              </span>
+              <p onclick="toggleStickyNote('${note.id}')" class="cursor-pointer font-crimson text-lg font-semibold leading-snug ${inkInfo.textClass} ${note.completed ? 'quill-strike' : ''}">
+                ${escapeHTML(note.text)}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-black/10 text-xs">
+              <button onclick="toggleStickyNote('${note.id}')" class="font-bold ${inkInfo.textClass} hover:opacity-75 flex items-center gap-1">
+                <i class="fa-solid ${note.completed ? 'fa-square-check' : 'fa-square'}"></i>
+                <span>${note.completed ? 'Selesai' : 'Tandai'}</span>
+              </button>
+              <div class="flex items-center gap-2 ${inkInfo.textClass}">
+                <button onclick="editStickyNote('${note.id}')" class="p-1 hover:opacity-70" title="Edit Catatan">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button onclick="deleteStickyNote('${note.id}')" class="p-1 hover:opacity-70" title="Hapus Catatan">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== FEATURE 2: DUAL-MODE WIZARDING POMODORO ====================
+    function switchPomodoroMode(mode) {
+      const btnA = document.getElementById('btn-mode-a');
+      const btnB = document.getElementById('btn-mode-b');
+      const modeA = document.getElementById('pomodoro-mode-a');
+      const modeB = document.getElementById('pomodoro-mode-b');
+
+      if (mode === 'A') {
+        modeA.classList.remove('hidden');
+        modeB.classList.add('hidden');
+        btnA.className = 'px-4 py-2 rounded-lg font-cinzel text-xs font-bold bg-antiqueGold-500 text-mahogany-950 transition';
+        btnB.className = 'px-4 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-300 hover:text-antiqueGold-300 transition';
+      } else {
+        modeB.classList.remove('hidden');
+        modeA.classList.add('hidden');
+        btnB.className = 'px-4 py-2 rounded-lg font-cinzel text-xs font-bold bg-antiqueGold-500 text-mahogany-950 transition';
+        btnA.className = 'px-4 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-300 hover:text-antiqueGold-300 transition';
+        calculateJourneySegments();
+        renderTicketCanvas();
+      }
+    }
+
+    // --- MODE A LOGIC ---
+    const STUDY_LOCATIONS = {
+      library: {
+        badge: '<i class="fa-solid fa-book-open mr-1.5"></i> Perpustakaan Hogwarts',
+        desc: '"Suara gemerisik halaman perkamen tua dan goresan pena bulu Madam Pince."',
+        bg: 'linear-gradient(135deg, rgba(28, 17, 11, 0.88), rgba(78, 49, 34, 0.86))'
+      },
+      common: {
+        badge: '<i class="fa-solid fa-fire mr-1.5"></i> Ruang Rekreasi Asrama',
+        desc: '"Kehangatan perapian kayu mahoni yang berderak lembut menemani fokusmu."',
+        bg: 'linear-gradient(135deg, rgba(69, 18, 18, 0.88), rgba(120, 53, 15, 0.85))'
+      },
+      broomsticks: {
+        badge: '<i class="fa-solid fa-mug-hot mr-1.5"></i> Kedai Three Broomsticks',
+        desc: '"Aroma hangat Butterbeer di desa Hogsmeade saat salju turun perlahan di luar jendela."',
+        bg: 'linear-gradient(135deg, rgba(66, 39, 17, 0.88), rgba(113, 63, 18, 0.84))'
+      },
+      blacklake: {
+        badge: '<i class="fa-solid fa-water mr-1.5"></i> Tepi Danau Hitam (Black Lake)',
+        desc: '"Ketenangan riak air Black Lake di bawah cahaya bulan dan bintang Hogwarts."',
+        bg: 'linear-gradient(135deg, rgba(12, 36, 48, 0.90), rgba(23, 55, 68, 0.86))'
+      }
+    };
+
+    let timerA = {
+      interval: null,
+      running: false,
+      isBreak: false,
+      secondsLeft: 25 * 60
+    };
+
+    function selectStudyLocation(locKey) {
+      const loc = STUDY_LOCATIONS[locKey];
+      if (!loc) return;
+      document.getElementById('loc-badge').innerHTML = loc.badge;
+      document.getElementById('loc-ambience-desc').textContent = loc.desc;
+      document.getElementById('location-backdrop').style.background = loc.bg;
+
+      document.querySelectorAll('.loc-btn').forEach(btn => {
+        if (btn.dataset.loc === locKey) {
+          btn.className = 'loc-btn p-2.5 rounded-xl bg-antiqueGold-500/25 border border-antiqueGold-400 text-left transition';
+        } else {
+          btn.className = 'loc-btn p-2.5 rounded-xl bg-mahogany-950/75 border border-antiqueGold-500/20 text-left hover:border-antiqueGold-400 transition';
+        }
+      });
+    }
+
+    function applyCustomTimerA() {
+      if (timerA.running) return;
+      const focusMins = parseInt(document.getElementById('custom-focus-mins').value) || 25;
+      timerA.isBreak = false;
+      timerA.secondsLeft = focusMins * 60;
+      updateDisplayA();
+    }
+
+    function setPresetA(focus, brk) {
+      document.getElementById('custom-focus-mins').value = focus;
+      document.getElementById('custom-break-mins').value = brk;
+      resetTimerA();
+    }
+
+    function updateDisplayA() {
+      const m = Math.floor(timerA.secondsLeft / 60).toString().padStart(2, '0');
+      const s = (timerA.secondsLeft % 60).toString().padStart(2, '0');
+      document.getElementById('pomo-a-display').textContent = `${m}:${s}`;
+      const phaseEl = document.getElementById('pomo-a-phase');
+      if (timerA.isBreak) {
+        phaseEl.textContent = 'Waktu Istirahat';
+        phaseEl.className = 'px-3 py-1 rounded-full bg-sky-950/90 text-sky-300 border border-sky-500/40 text-xs font-semibold';
+      } else {
+        phaseEl.textContent = 'Sesi Fokus';
+        phaseEl.className = 'px-3 py-1 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs font-semibold';
+      }
+    }
+
+    function toggleTimerA() {
+      const btn = document.getElementById('pomo-a-start');
+      if (timerA.running) {
+        clearInterval(timerA.interval);
+        timerA.running = false;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Lanjutkan</span>';
+      } else {
+        timerA.running = true;
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Jeda Waktu</span>';
+        timerA.interval = setInterval(() => {
+          if (timerA.secondsLeft > 0) {
+            timerA.secondsLeft--;
+            updateDisplayA();
+          } else {
+            clearInterval(timerA.interval);
+            timerA.running = false;
+            playMagicalChime();
+            const focusMins = parseInt(document.getElementById('custom-focus-mins').value) || 25;
+            const breakMins = parseInt(document.getElementById('custom-break-mins').value) || 5;
+
+            if (!timerA.isBreak) {
+              appState.pomodoro.totalMinutes += focusMins;
+              appState.pomodoro.completedSessions += 1;
+              saveState();
+              timerA.isBreak = true;
+              timerA.secondsLeft = breakMins * 60;
+              showToast('Sesi Fokus Selesai!', `Kamu mendapatkan +${focusMins} menit fokus. Waktunya istirahat sejenak.`);
+            } else {
+              timerA.isBreak = false;
+              timerA.secondsLeft = focusMins * 60;
+              showToast('Istirahat Usai!', 'Siap kembali mendalami mantra pelajaran.');
+            }
+            btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Mulai</span>';
+            updateDisplayA();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimerA() {
+      clearInterval(timerA.interval);
+      timerA.running = false;
+      timerA.isBreak = false;
+      const focusMins = parseInt(document.getElementById('custom-focus-mins').value) || 25;
+      timerA.secondsLeft = focusMins * 60;
+      document.getElementById('pomo-a-start').innerHTML = '<i class="fa-solid fa-play"></i> <span>Mulai Fokus</span>';
+      updateDisplayA();
+    }
+
+    // --- MODE B LOGIC (HOGWARTS EXPRESS / BROOMSTICK FLIGHT) ---
+    let timerB = {
+      interval: null,
+      running: false,
+      currentSession: 1,
+      totalSessions: 4,
+      sessionSeconds: 30 * 60,
+      secondsLeft: 30 * 60
+    };
+
+    function calculateJourneySegments() {
+      if (timerB.running) return;
+      const totalMins = parseInt(document.getElementById('journey-total-mins').value) || 120;
+      const sessionMins = parseInt(document.getElementById('journey-session-mins').value) || 30;
+      const count = Math.max(1, Math.ceil(totalMins / sessionMins));
+
+      timerB.totalSessions = count;
+      timerB.currentSession = 1;
+      timerB.sessionSeconds = sessionMins * 60;
+      timerB.secondsLeft = sessionMins * 60;
+
+      document.getElementById('journey-plan-summary').innerHTML =
+        `Perjalanan ${totalMins} menit dibagi menjadi <strong>${count} sesi fokus</strong> (masing-masing ${sessionMins} menit).`;
+      document.getElementById('journey-session-badge').textContent = `Sesi 1 dari ${count}`;
+
+      const route = document.getElementById('journey-route').value.split('→');
+      document.getElementById('journey-origin-label').textContent = (route[0] || "King's Cross").trim();
+      document.getElementById('journey-dest-label').textContent = (route[1] || "Hogwarts").trim();
+      document.getElementById('journey-progress-bar').style.width = '0%';
+      updateDisplayB();
+    }
+
+    function updateDisplayB() {
+      const m = Math.floor(timerB.secondsLeft / 60).toString().padStart(2, '0');
+      const s = (timerB.secondsLeft % 60).toString().padStart(2, '0');
+      document.getElementById('pomo-b-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimerB() {
+      const btn = document.getElementById('pomo-b-start');
+      if (timerB.running) {
+        clearInterval(timerB.interval);
+        timerB.running = false;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Lanjutkan Perjalanan</span>';
+      } else {
+        timerB.running = true;
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Jeda Perjalanan</span>';
+        timerB.interval = setInterval(() => {
+          if (timerB.secondsLeft > 0) {
+            timerB.secondsLeft--;
+            updateDisplayB();
+          } else {
+            playMagicalChime();
+            const sessionMins = parseInt(document.getElementById('journey-session-mins').value) || 30;
+            appState.pomodoro.totalMinutes += sessionMins;
+            appState.pomodoro.completedSessions += 1;
+            saveState();
+
+            if (timerB.currentSession < timerB.totalSessions) {
+              timerB.currentSession++;
+              timerB.secondsLeft = timerB.sessionSeconds;
+              const pct = Math.round(((timerB.currentSession - 1) / timerB.totalSessions) * 100);
+              document.getElementById('journey-progress-bar').style.width = `${pct}%`;
+              document.getElementById('journey-session-badge').textContent = `Sesi ${timerB.currentSession} dari ${timerB.totalSessions}`;
+              showToast('Transit Stasiun Sihir!', `Sesi ${timerB.currentSession - 1} selesai. Melanjutkan ke sesi ${timerB.currentSession}.`);
+            } else {
+              clearInterval(timerB.interval);
+              timerB.running = false;
+              btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Berangkat Lagi</span>';
+              finalizeJourneyTicket();
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimerB() {
+      clearInterval(timerB.interval);
+      timerB.running = false;
+      document.getElementById('pomo-b-start').innerHTML = '<i class="fa-solid fa-play"></i> <span>Berangkat Sekarang</span>';
+      calculateJourneySegments();
+    }
+
+    function completeJourneyInstantly() {
+      clearInterval(timerB.interval);
+      timerB.running = false;
+      const totalMins = parseInt(document.getElementById('journey-total-mins').value) || 120;
+      appState.pomodoro.totalMinutes += totalMins;
+      appState.pomodoro.completedSessions += timerB.totalSessions;
+      saveState();
+      finalizeJourneyTicket();
+    }
+
+    function finalizeJourneyTicket() {
+      document.getElementById('journey-progress-bar').style.width = '100%';
+      document.getElementById('journey-status-text').textContent = 'Selamat! Kamu telah tiba di tujuan. Tiket Perjalanan Sihir telah dicetak!';
+      const totalMins = parseInt(document.getElementById('journey-total-mins').value) || 120;
+      appState.pomodoro.lastTicket = {
+        vehicle: document.getElementById('journey-vehicle').value,
+        route: document.getElementById('journey-route').value,
+        durationMins: totalMins,
+        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+      };
+      saveState();
+      renderTicketCanvas();
+      playMagicalChime();
+      showToast('Tiket Perjalanan Terbit!', 'Boarding Pass Hogwarts Express siap diunduh sebagai PNG.');
+    }
+
+    function renderTicketCanvas() {
+      const canvas = document.getElementById('ticket-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const ticket = appState.pomodoro.lastTicket;
+      const studentName = appState.profile.name || 'Kala Aurelia';
+      const house = appState.profile.house || 'Gryffindor';
+
+      // Background Parchment
+      const grad = ctx.createLinearGradient(0, 0, 760, 270);
+      grad.addColorStop(0, '#f6efe0');
+      grad.addColorStop(0.5, '#ebdcb9');
+      grad.addColorStop(1, '#dec48e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 760, 270);
+
+      // Left Burgundy / Mahogany Stub
+      ctx.fillStyle = '#4a151b';
+      ctx.fillRect(0, 0, 200, 270);
+
+      // Gold Border Frame
+      ctx.strokeStyle = '#c59b27';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, 740, 250);
+
+      // Dashed Perforation Line
+      ctx.save();
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = '#6b4430';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(200, 14);
+      ctx.lineTo(200, 256);
+      ctx.stroke();
+      ctx.restore();
+
+      // Left Stub Text
+      ctx.fillStyle = '#f3d98b';
+      ctx.font = 'bold 18px Cinzel, serif';
+      ctx.fillText('PLATFORM', 42, 65);
+      ctx.font = 'bold 48px Cinzel, serif';
+      ctx.fillText('9 ¾', 55, 120);
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillStyle = '#f6efe0';
+      ctx.fillText('MINISTRY PASS', 45, 155);
+      ctx.fillStyle = '#e2bd56';
+      ctx.font = 'bold 12px Cinzel, serif';
+      ctx.fillText(house.toUpperCase(), 45, 215);
+
+      // Main Ticket Header
+      ctx.fillStyle = '#261710';
+      ctx.font = 'bold 22px Cinzel, serif';
+      ctx.fillText('WIZARDING BOARDING PASS', 225, 52);
+
+      ctx.fillStyle = '#9e7818';
+      ctx.font = 'italic 14px "Playfair Display", serif';
+      ctx.fillText(ticket.vehicle, 225, 76);
+
+      // Passenger & Route Info
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('NAMA PENYIHIR / PENUMPANG', 225, 112);
+      ctx.fillStyle = '#1a0f0a';
+      ctx.font = 'bold 18px Cinzel, serif';
+      ctx.fillText(studentName, 225, 134);
+
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('RUTE PERJALANAN SIHIR', 225, 168);
+      ctx.fillStyle = '#4a151b';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(ticket.route, 225, 190);
+
+      // Footer Details
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('TANGGAL', 225, 225);
+      ctx.fillStyle = '#1a0f0a';
+      ctx.font = '600 13px Inter, sans-serif';
+      ctx.fillText(ticket.date, 225, 243);
+
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('TOTAL FOKUS', 460, 225);
+      ctx.fillStyle = '#14532d';
+      ctx.font = 'bold 14px Cinzel, serif';
+      const hrs = (ticket.durationMins / 60).toFixed(1);
+      ctx.fillText(`${ticket.durationMins} Menit (${hrs} Jam)`, 460, 243);
+
+      // Golden Wax Seal Circle
+      ctx.beginPath();
+      ctx.arc(685, 135, 36, 0, Math.PI * 2);
+      ctx.fillStyle = '#c59b27';
+      ctx.fill();
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#261710';
+      ctx.font = 'bold 11px Cinzel, serif';
+      ctx.fillText('VERIFIED', 657, 133);
+      ctx.fillText('HOGWARTS', 653, 147);
+    }
+
+    function downloadTicketPNG() {
+      renderTicketCanvas();
+      const canvas = document.getElementById('ticket-canvas');
+      const link = document.createElement('a');
+      link.download = `KalaStuff-BoardingPass-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Tiket Diunduh!', 'Tiket Perjalanan Sihir berhasil disimpan sebagai PNG.');
+    }
+
+    // ==================== FEATURE 3: TIME-BLOCKING PLANNER ====================
+    let plannerMonthCursor = new Date();
+
+    const BLOCK_COLORS = {
+      crimson: 'bg-[#7f1d1d] text-amber-100 border-amber-400/50',
+      emerald: 'bg-[#14532d] text-emerald-100 border-emerald-400/50',
+      sapphire: 'bg-[#1e3a8a] text-sky-100 border-sky-400/50',
+      amber: 'bg-[#92400e] text-amber-50 border-amber-300/60'
+    };
+
+    function initPlannerControls() {
+      const today = getTodayISO();
+      document.getElementById('tb-date').value = today;
+      document.getElementById('daily-view-date').value = today;
+      document.getElementById('daily-quest-input').value = appState.planner.dailyQuest || '';
+
+      const startSel = document.getElementById('tb-start');
+      startSel.innerHTML = '';
+      for (let h = 6; h <= 22; h++) {
+        const label = `${h.toString().padStart(2, '0')}:00`;
+        startSel.innerHTML += `<option value="${h}">${label}</option>`;
+      }
+    }
+
+    function saveDailyQuest() {
+      const val = document.getElementById('daily-quest-input').value.trim();
+      appState.planner.dailyQuest = val || 'Menyelesaikan target belajar hari ini dengan penuh konsentrasi.';
+      saveState();
+      showToast('Daily Quest Ditetapkan', 'Tujuan utama hari ini telah tertulis di gulungan perkamen.');
+    }
+
+    function switchPlannerTab(tab) {
+      ['daily', 'weekly', 'monthly'].forEach(t => {
+        document.getElementById(`planner-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`planner-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        if (btn.dataset.ptab === tab) {
+          btn.className = 'ptab-btn px-3.5 py-2 rounded-lg font-cinzel text-xs font-bold bg-antiqueGold-500 text-mahogany-950';
+        } else {
+          btn.className = 'ptab-btn px-3.5 py-2 rounded-lg font-cinzel text-xs font-bold text-parchment-200';
+        }
+      });
+
+      if (tab === 'daily') renderDailyTimeline();
+      if (tab === 'weekly') renderWeeklyBoard();
+      if (tab === 'monthly') renderMonthlyCalendar();
+    }
+
+    function addTimeBlock(e) {
+      e.preventDefault();
+      const date = document.getElementById('tb-date').value;
+      const startHour = parseInt(document.getElementById('tb-start').value);
+      const duration = parseInt(document.getElementById('tb-duration').value);
+      const title = document.getElementById('tb-title').value.trim();
+      const color = document.getElementById('tb-color').value;
+
+      if (!title) return;
+
+      appState.planner.blocks.push({
+        id: 'tb_' + Date.now(),
+        date,
+        startHour,
+        duration,
+        title,
+        color
+      });
+
+      document.getElementById('tb-title').value = '';
+      document.getElementById('daily-view-date').value = date;
+      saveState();
+      renderDailyTimeline();
+      showToast('Blok Waktu Ditambahkan', `${title} dijadwalkan pada ${startHour}:00.`);
+    }
+
+    function deleteTimeBlock(id) {
+      appState.planner.blocks = appState.planner.blocks.filter(b => b.id !== id);
+      saveState();
+      renderDailyTimeline();
+      renderWeeklyBoard();
+      renderMonthlyCalendar();
+      showToast('Jadwal Dihapus', 'Blok waktu telah dihapus dari planner.');
+    }
+
+    function renderDailyTimeline() {
+      const selectedDate = document.getElementById('daily-view-date').value || getTodayISO();
+      const container = document.getElementById('hourly-timeline');
+      const dayBlocks = appState.planner.blocks.filter(b => b.date === selectedDate);
+
+      let html = '';
+      for (let h = 6; h <= 22; h++) {
+        const hourLabel = `${h.toString().padStart(2, '0')}:00`;
+        const matchingBlocks = dayBlocks.filter(b => h >= b.startHour && h < b.startHour + b.duration);
+
+        html += `
+          <div class="flex items-stretch gap-3 min-h-[48px]">
+            <div class="w-16 shrink-0 text-xs font-cinzel font-bold text-mahogany-800 pt-2 text-right pr-2 border-r-2 border-antiqueGold-500/40">
+              ${hourLabel}
+            </div>
+            <div class="flex-1 rounded-xl bg-parchment-50/80 border border-mahogany-700/15 p-1.5 flex flex-col gap-1.5">
+              ${matchingBlocks.length === 0
+                ? `<span class="text-[11px] text-mahogany-700/40 italic px-2 py-1">Slot kosong</span>`
+                : matchingBlocks.map(b => {
+                    const cClass = BLOCK_COLORS[b.color] || BLOCK_COLORS.crimson;
+                    const isStart = b.startHour === h;
+                    return `
+                      <div class="${cClass} px-3.5 py-2 rounded-lg border flex items-center justify-between shadow-sm">
+                        <div>
+                          <p class="font-cinzel font-bold text-xs">${escapeHTML(b.title)}</p>
+                          <p class="text-[10px] opacity-85">${b.startHour}:00 – ${b.startHour + b.duration}:00 (${b.duration} Jam)</p>
+                        </div>
+                        ${isStart ? `
+                          <button onclick="deleteTimeBlock('${b.id}')" class="text-xs opacity-75 hover:opacity-100 p-1" title="Hapus Blok">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>` : ''}
+                      </div>`;
+                  }).join('')
+              }
+            </div>
+          </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderWeeklyBoard() {
+      const grid = document.getElementById('weekly-grid');
+      const base = new Date();
+      let html = '';
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+        const dayName = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+        const blocks = appState.planner.blocks.filter(b => b.date === iso).sort((a, b) => a.startHour - b.startHour);
+
+        html += `
+          <div class="rounded-xl bg-parchment-50 border border-mahogany-700/20 p-3 flex flex-col justify-between min-h-[220px]">
+            <div>
+              <div class="font-cinzel font-bold text-xs text-mahogany-950 border-b border-mahogany-700/15 pb-2 mb-2 flex items-center justify-between">
+                <span>${dayName}</span>
+                ${i === 0 ? '<span class="px-1.5 py-0.5 rounded bg-antiqueGold-400 text-mahogany-950 text-[9px]">Hari Ini</span>' : ''}
+              </div>
+              <div class="space-y-1.5">
+                ${blocks.length === 0
+                  ? '<p class="text-[11px] text-mahogany-700/50 italic">Tidak ada jadwal</p>'
+                  : blocks.map(b => `
+                      <div class="${BLOCK_COLORS[b.color]} p-2 rounded-lg text-[11px]">
+                        <p class="font-bold truncate">${escapeHTML(b.title)}</p>
+                        <p class="opacity-80 text-[10px]">${b.startHour}:00 (${b.duration}j)</p>
+                      </div>
+                    `).join('')
+                }
+              </div>
+            </div>
+          </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function changeMonth(delta) {
+      plannerMonthCursor.setMonth(plannerMonthCursor.getMonth() + delta);
+      renderMonthlyCalendar();
+    }
+
+    function renderMonthlyCalendar() {
+      const year = plannerMonthCursor.getFullYear();
+      const month = plannerMonthCursor.getMonth();
+      document.getElementById('monthly-header-title').textContent =
+        plannerMonthCursor.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('monthly-grid');
+      let html = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-20 rounded-xl bg-parchment-200/30"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const blocks = appState.planner.blocks.filter(b => b.date === iso);
+        const isToday = iso === getTodayISO();
+
+        html += `
+          <div onclick="jumpToDailyDate('${iso}')" class="h-20 rounded-xl p-1.5 border cursor-pointer transition hover:border-antiqueGold-600 flex flex-col justify-between ${isToday ? 'bg-antiqueGold-300/40 border-antiqueGold-600' : 'bg-parchment-50 border-mahogany-700/15'}">
+            <span class="text-xs font-cinzel font-bold text-mahogany-950">${day}</span>
+            <div class="space-y-0.5 overflow-hidden">
+              ${blocks.slice(0, 2).map(b => `
+                <div class="px-1 py-0.5 rounded text-[9px] truncate ${BLOCK_COLORS[b.color]}">${escapeHTML(b.title)}</div>
+              `).join('')}
+              ${blocks.length > 2 ? `<div class="text-[9px] text-mahogany-700 font-bold">+${blocks.length - 2} lagi</div>` : ''}
+            </div>
+          </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function jumpToDailyDate(iso) {
+      document.getElementById('daily-view-date').value = iso;
+      switchPlannerTab('daily');
+    }
+
+    // ==================== FEATURE 5: HOGWARTS LIBRARY BOOKSHELF ====================
+    let pendingBookFile = null;
+
+    function openShelfModal() {
+      document.getElementById('add-shelf-box').classList.remove('hidden');
+      document.getElementById('new-shelf-name').focus();
+    }
+
+    function openBookModal() {
+      const sel = document.getElementById('book-shelf-select');
+      sel.innerHTML = appState.library.shelves.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+      document.getElementById('add-book-box').classList.remove('hidden');
+      document.getElementById('book-title').focus();
+    }
+
+    function cancelAddBook() {
+      pendingBookFile = null;
+      document.getElementById('book-file').value = '';
+      document.getElementById('book-file-status').classList.add('hidden');
+      document.getElementById('add-book-box').classList.add('hidden');
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function handleBookFileSelect(e) {
+      const file = e.target.files[0];
+      const statusEl = document.getElementById('book-file-status');
+      if (!file) {
+        pendingBookFile = null;
+        statusEl.classList.add('hidden');
+        return;
+      }
+
+      // Batas ukuran aman untuk LocalStorage (~3.5 MB)
+      if (file.size > 3.5 * 1024 * 1024) {
+        showToast('Ukuran File Terlalu Besar', 'Maksimal ukuran file lokal adalah 3.5 MB agar tersimpan aman di browser.');
+        e.target.value = '';
+        pendingBookFile = null;
+        statusEl.classList.add('hidden');
+        return;
+      }
+
+      const titleInput = document.getElementById('book-title');
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, '');
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingBookFile = {
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          dataUrl: evt.target.result
+        };
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> File siap disimpan: <strong>${escapeHTML(file.name)}</strong> (${formatFileSize(file.size)})`;
+        statusEl.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function createNewShelf(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-shelf-name').value.trim();
+      if (!name) return;
+      appState.library.shelves.push({ id: 'shelf_' + Date.now(), name });
+      document.getElementById('new-shelf-name').value = '';
+      document.getElementById('add-shelf-box').classList.add('hidden');
+      saveState();
+      renderBookshelves();
+      showToast('Rak Baru Dibuat', `${name} telah ditambahkan ke Perpustakaan Hogwarts.`);
+    }
+
+    function deleteShelf(shelfId) {
+      if (appState.library.shelves.length <= 1) {
+        showToast('Tidak Dapat Menghapus', 'Minimal harus ada satu rak di perpustakaan.');
+        return;
+      }
+      appState.library.shelves = appState.library.shelves.filter(s => s.id !== shelfId);
+      appState.library.books = appState.library.books.filter(b => b.shelfId !== shelfId);
+      saveState();
+      renderBookshelves();
+      showToast('Rak Dihapus', 'Rak beserta buku di dalamnya telah dipindahkan.');
+    }
+
+    function createNewBook(e) {
+      e.preventDefault();
+      const shelfId = document.getElementById('book-shelf-select').value;
+      const title = document.getElementById('book-title').value.trim();
+      const url = document.getElementById('book-url').value.trim();
+      const color = document.getElementById('book-color').value;
+      const notes = document.getElementById('book-notes').value.trim() || 'Tidak ada catatan tambahan.';
+
+      if (!title) return;
+
+      const newBook = {
+        id: 'book_' + Date.now(),
+        shelfId,
+        title,
+        url,
+        color,
+        notes,
+        file: pendingBookFile ? { ...pendingBookFile } : null
+      };
+
+      try {
+        appState.library.books.push(newBook);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateDashboardStats();
+      } catch (err) {
+        appState.library.books.pop();
+        showToast('Penyimpanan Penuh', 'Memori LocalStorage browser penuh. Hapus beberapa file lama atau gunakan ukuran file lebih kecil.');
+        return;
+      }
+
+      document.getElementById('book-title').value = '';
+      document.getElementById('book-url').value = '';
+      document.getElementById('book-notes').value = '';
+      cancelAddBook();
+      renderBookshelves();
+      showToast('Buku Disimpan', `"${title}" kini berjejer di rak perpustakaan.`);
+    }
+
+    function openBookReader(bookId) {
+      const book = appState.library.books.find(b => b.id === bookId);
+      if (!book) return;
+      const shelf = appState.library.shelves.find(s => s.id === book.shelfId);
+
+      document.getElementById('reader-shelf-tag').textContent = shelf ? shelf.name : 'Perpustakaan Hogwarts';
+      document.getElementById('reader-book-title').textContent = book.title;
+      document.getElementById('reader-book-notes').textContent = book.notes;
+
+      const fileBadge = document.getElementById('reader-file-badge');
+      const filePreview = document.getElementById('reader-file-preview');
+      const downloadEl = document.getElementById('reader-book-download');
+
+      if (book.file && book.file.dataUrl) {
+        fileBadge.classList.remove('hidden');
+        document.getElementById('reader-file-name').textContent = book.file.name;
+        document.getElementById('reader-file-size').textContent = formatFileSize(book.file.size);
+
+        downloadEl.href = book.file.dataUrl;
+        downloadEl.download = book.file.name;
+        downloadEl.classList.remove('hidden');
+
+        // Pratinjau otomatis jika PDF, Gambar, atau Teks
+        if (book.file.type.startsWith('image/')) {
+          filePreview.innerHTML = `<img src="${book.file.dataUrl}" alt="${escapeHTML(book.file.name)}" class="max-h-72 mx-auto object-contain p-2" />`;
+          filePreview.classList.remove('hidden');
+        } else if (book.file.type === 'application/pdf') {
+          filePreview.innerHTML = `<iframe src="${book.file.dataUrl}" class="w-full h-72 border-0"></iframe>`;
+          filePreview.classList.remove('hidden');
+        } else if (book.file.type.startsWith('text/') || book.file.name.endsWith('.md') || book.file.name.endsWith('.txt')) {
+          try {
+            const base64 = book.file.dataUrl.split(',')[1];
+            const decodedText = decodeURIComponent(escape(atob(base64)));
+            filePreview.innerHTML = `<pre class="p-3.5 text-xs text-mahogany-950 max-h-60 overflow-y-auto whitespace-pre-wrap font-mono">${escapeHTML(decodedText)}</pre>`;
+            filePreview.classList.remove('hidden');
+          } catch (err) {
+            filePreview.classList.add('hidden');
+          }
+        } else {
+          filePreview.classList.add('hidden');
+        }
+      } else {
+        fileBadge.classList.add('hidden');
+        filePreview.classList.add('hidden');
+        filePreview.innerHTML = '';
+        downloadEl.classList.add('hidden');
+      }
+
+      const linkEl = document.getElementById('reader-book-link');
+      if (book.url) {
+        linkEl.href = book.url;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.classList.add('hidden');
+      }
+
+      document.getElementById('reader-delete-btn').onclick = () => {
+        appState.library.books = appState.library.books.filter(b => b.id !== book.id);
+        saveState();
+        renderBookshelves();
+        closeBookReader();
+        showToast('Buku Dihapus', 'Manuskrip telah dihapus dari rak.');
+      };
+
+      const modal = document.getElementById('book-reader-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookReader() {
+      const modal = document.getElementById('book-reader-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderBookshelves() {
+      const container = document.getElementById('bookshelves-container');
+      const widths = ['w-11', 'w-12', 'w-14', 'w-12'];
+      const heights = ['h-44', 'h-48', 'h-40', 'h-46'];
+
+      container.innerHTML = appState.library.shelves.map(shelf => {
+        const books = appState.library.books.filter(b => b.shelfId === shelf.id);
+        return `
+          <div class="wood-panel rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-cinzel font-bold text-lg text-antiqueGold-300 flex items-center gap-2">
+                <i class="fa-solid fa-bookmark"></i> ${escapeHTML(shelf.name)}
+              </h3>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-parchment-300">${books.length} Buku</span>
+                <button onclick="deleteShelf('${shelf.id}')" class="text-xs text-parchment-400 hover:text-rose-400" title="Hapus Rak">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Book Spines Row -->
+            <div class="min-h-[200px] px-4 pt-6 pb-0 bg-mahogany-950/70 rounded-t-xl border-x border-t border-antiqueGold-500/20 flex items-end gap-2.5 overflow-x-auto">
+              ${books.length === 0
+                ? `<p class="text-xs text-parchment-400/70 italic pb-8">Rak masih kosong. Klik "+ Simpan Buku Materi" untuk menambahkan koleksi.</p>`
+                : books.map((book, idx) => {
+                    const w = widths[idx % widths.length];
+                    const h = heights[idx % heights.length];
+                    return `
+                      <button onclick="openBookReader('${book.id}')" style="background-color: ${book.color};"
+                        class="book-spine ${w} ${h} shrink-0 rounded-t-md px-1.5 py-3 border-t-2 border-x border-amber-300/40 text-parchment-50 flex items-center justify-between cursor-pointer"
+                        title="Klik untuk membuka: ${escapeHTML(book.title)}">
+                        <span class="w-full h-1 bg-antiqueGold-400/70 rounded-full block"></span>
+                        <span class="font-cinzel font-bold text-[11px] tracking-wider truncate max-h-32">
+                          ${escapeHTML(book.title)}
+                        </span>
+                        <span class="w-full h-1 bg-antiqueGold-400/70 rounded-full block"></span>
+                      </button>`;
+                  }).join('')
+              }
+            </div>
+            <!-- Wooden Shelf Plank -->
+            <div class="shelf-plank h-5 rounded-b-xl w-full"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== FEATURE 4: WIZARDING STUDENT ID CARD GENERATOR ====================
+    const HOUSE_THEMES = {
+      Gryffindor: { primary: '#5c1118', secondary: '#991b1b', accent: '#f3d98b', motto: 'COURAGE & CHIVALRY' },
+      Slytherin: { primary: '#0d3b24', secondary: '#14532d', accent: '#d1d5db', motto: 'AMBITION & CUNNING' },
+      Ravenclaw: { primary: '#102554', secondary: '#1e3a8a', accent: '#e2bd56', motto: 'WIT & LEARNING' },
+      Hufflepuff: { primary: '#78350f', secondary: '#b45309', accent: '#fef08a', motto: 'LOYALTY & PATIENCE' }
+    };
+
+    const SPECIALTY_PHILOSOPHY = {
+      Potions: {
+        label: 'Ramuan (Potions)',
+        desc: 'Spesialisasi Ramuan melambangkan ketelitian, kesabaran, dan kecerdasan analitis dalam meracik solusi.'
+      },
+      Charms: {
+        label: 'Mantra (Charms)',
+        desc: 'Spesialisasi Mantra mencerminkan kreativitas tinggi, ketangkasan berpikir, dan penguasaan teknik yang presisi.'
+      },
+      DADA: {
+        label: 'Pertahanan Terhadap Ilmu Hitam',
+        desc: 'Melambangkan ketangguhan mental, keberanian menghadapi ujian sulit, serta fokus pantang menyerah.'
+      },
+      Astronomy: {
+        label: 'Astronomi (Astronomy)',
+        desc: 'Mencerminkan wawasan luas, rasa ingin tahu mendalam, dan kemampuan melihat pola besar di alam semesta.'
+      },
+      Transfiguration: {
+        label: 'Transfigurasi (Transfiguration)',
+        desc: 'Melambangkan disiplin ilmu tingkat tinggi, kemampuan adaptasi cepat, dan kekuatan mengubah ide menjadi nyata.'
+      }
+    };
+
+    const AVATAR_EMOJIS = {
+      witch1: '🧙‍♀️',
+      wizard1: '🧙‍♂️',
+      owl: '🦉',
+      phoenix: '🦅'
+    };
+
+    function selectAvatar(avKey) {
+      appState.profile.avatar = avKey;
+      document.querySelectorAll('.av-btn').forEach(btn => {
+        if (btn.dataset.av === avKey) {
+          btn.className = 'av-btn p-2.5 rounded-xl bg-antiqueGold-300 border-2 border-mahogany-900 text-2xl text-center';
+        } else {
+          btn.className = 'av-btn p-2.5 rounded-xl bg-parchment-50 border border-mahogany-700/30 text-2xl text-center';
+        }
+      });
+      updateStudentID();
+    }
+
+    function updateStudentID() {
+      const name = document.getElementById('id-name-input').value.trim() || 'Kala Aurelia';
+      const house = document.getElementById('id-house-input').value;
+      const specialty = document.getElementById('id-specialty-input').value;
+
+      appState.profile.name = name;
+      appState.profile.house = house;
+      appState.profile.specialty = specialty;
+
+      const specData = SPECIALTY_PHILOSOPHY[specialty] || SPECIALTY_PHILOSOPHY.Potions;
+      document.getElementById('id-philosophy-preview').textContent = specData.desc;
+
+      saveState();
+      renderStudentIDCanvas();
+    }
+
+    function renderStudentIDCanvas() {
+      const canvas = document.getElementById('student-id-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const { name, house, avatar, specialty } = appState.profile;
+      const theme = HOUSE_THEMES[house] || HOUSE_THEMES.Gryffindor;
+      const specData = SPECIALTY_PHILOSOPHY[specialty] || SPECIALTY_PHILOSOPHY.Potions;
+
+      // Outer House Frame
+      const bgGrad = ctx.createLinearGradient(0, 0, 640, 390);
+      bgGrad.addColorStop(0, theme.primary);
+      bgGrad.addColorStop(1, theme.secondary);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 640, 390);
+
+      // Inner Parchment Card Area
+      ctx.fillStyle = '#f6efe0';
+      ctx.fillRect(18, 18, 604, 354);
+
+      // Decorative Gold Border
+      ctx.strokeStyle = theme.accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, 592, 342);
+
+      // Top Header Banner
+      ctx.fillStyle = theme.primary;
+      ctx.fillRect(24, 24, 592, 62);
+
+      ctx.fillStyle = theme.accent;
+      ctx.font = 'bold 18px Cinzel, serif';
+      ctx.fillText('HOGWARTS SCHOOL OF WITCHCRAFT & WIZARDRY', 44, 54);
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#f6efe0';
+      ctx.fillText(`OFFICIAL WIZARDING STUDENT IDENTITY CARD  •  ${house.toUpperCase()}`, 44, 74);
+
+      // Avatar Portrait Box
+      ctx.fillStyle = '#ebdcb9';
+      ctx.fillRect(46, 108, 125, 145);
+      ctx.strokeStyle = theme.primary;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 108, 125, 145);
+
+      ctx.font = '68px serif';
+      ctx.fillText(AVATAR_EMOJIS[avatar] || '🧙‍♀️', 72, 198);
+
+      ctx.fillStyle = theme.primary;
+      ctx.font = 'bold 10px Cinzel, serif';
+      ctx.fillText(theme.motto, 50, 272);
+
+      // Student Details
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('NAMA LENGKAP PENYIHIR', 195, 124);
+      ctx.fillStyle = '#1a0f0a';
+      ctx.font = 'bold 22px Cinzel, serif';
+      ctx.fillText(name, 195, 148);
+
+      ctx.fillStyle = '#6b4430';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('ASRAMA & SPESIALISASI SIHIR', 195, 180);
+      ctx.fillStyle = theme.primary;
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(`${house}  —  ${specData.label}`, 195, 202);
+
+      // Philosophy Box on Card
+      ctx.fillStyle = '#ebdcb9';
+      ctx.fillRect(195, 218, 396, 86);
+      ctx.strokeStyle = '#cfa963';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(195, 218, 396, 86);
+
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 10px Cinzel, serif';
+      ctx.fillText('FILOSOFI KEKUATAN SIHIR:', 207, 236);
+
+      ctx.fillStyle = '#261710';
+      ctx.font = 'italic 13px "Crimson Text", serif';
+      wrapCanvasText(ctx, specData.desc, 207, 255, 372, 17);
+
+      // Footer Serial & Crest
+      ctx.fillStyle = '#6b4430';
+      ctx.font = '11px Cinzel, serif';
+      ctx.fillText(`ID NO: HW-${new Date().getFullYear()}-0934`, 46, 344);
+      ctx.fillStyle = theme.primary;
+      ctx.font = 'bold 12px Cinzel, serif';
+      ctx.fillText("KALA' STUFF ARCHIVE", 445, 344);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+    }
+
+    function downloadStudentIDPNG() {
+      renderStudentIDCanvas();
+      const canvas = document.getElementById('student-id-canvas');
+      const link = document.createElement('a');
+      link.download = `Wizarding-ID-${appState.profile.name.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Kartu Pelajar Diunduh!', 'Kartu identitas penyihir resmi telah disimpan sebagai PNG.');
+    }
+
+    // ==================== DASHBOARD & GLOBAL SYNC ====================
+    function updateDashboardStats() {
+      const { profile, notes, pomodoro, planner, library } = appState;
+
+      // Sync Profile Labels
+      document.getElementById('dash-student-name').textContent = profile.name;
+      document.getElementById('sidebar-house-badge').textContent = profile.house;
+      const specInfo = SPECIALTY_PHILOSOPHY[profile.specialty] || SPECIALTY_PHILOSOPHY.Potions;
+      document.getElementById('dash-specialty-label').textContent = specInfo.label;
+
+      // Sync Date
+      document.getElementById('dash-date-display').textContent = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      // Notes Stats
+      const activeNotes = notes.filter(n => !n.completed);
+      const urgentNotes = activeNotes.filter(n => n.ink === 'maroon');
+      document.getElementById('stat-todos-count').textContent = `${activeNotes.length} Tugas`;
+      document.getElementById('stat-todos-urgent').textContent = `${urgentNotes.length} N.E.W.T Level Mendesak`;
+
+      // Pomodoro Stats
+      const hrs = (pomodoro.totalMinutes / 60).toFixed(1);
+      document.getElementById('stat-pomodoro-sessions').textContent = `${pomodoro.completedSessions} Sesi`;
+      document.getElementById('stat-pomodoro-mins').textContent = `${pomodoro.totalMinutes} Menit Fokus Total`;
+      document.getElementById('sidebar-study-hours').textContent = `${hrs} Jam`;
+      const xpPct = Math.min(100, Math.max(12, (pomodoro.totalMinutes / 300) * 100));
+      document.getElementById('sidebar-xp-bar').style.width = `${xpPct}%`;
+
+      // Planner Stats
+      const todayBlocks = planner.blocks.filter(b => b.date === getTodayISO());
+      document.getElementById('stat-planner-blocks').textContent = `${todayBlocks.length} Blok`;
+      document.getElementById('stat-daily-quest-preview').textContent = planner.dailyQuest || 'Belum ada misi utama';
+      document.getElementById('dash-quest-text').textContent = `"${planner.dailyQuest}"`;
+
+      // Library Stats
+      document.getElementById('stat-books-count').textContent = `${library.books.length} Buku`;
+      document.getElementById('stat-shelves-count').textContent = `Tersimpan di ${library.shelves.length} Rak`;
+
+      // Dashboard Notes Preview
+      const previewEl = document.getElementById('dash-notes-preview');
+      const topNotes = activeNotes.slice(0, 2);
+      if (topNotes.length === 0) {
+        previewEl.innerHTML = `<p class="text-xs text-parchment-300/70 italic col-span-2">Semua tugas telah dituntaskan dengan sempurna!</p>`;
+      } else {
+        previewEl.innerHTML = topNotes.map(n => {
+          const pClass = PAPER_STYLES[n.paper] || PAPER_STYLES.yellow;
+          const iMeta = INK_META[n.ink] || INK_META.maroon;
+          return `
+            <div class="${pClass} p-3.5 rounded-xl border">
+              <span class="text-[9px] font-bold uppercase ${iMeta.badgeBg} px-1.5 py-0.5 rounded">${iMeta.badge.split('•')[0]}</span>
+              <p class="font-crimson font-semibold text-sm mt-1.5 ${iMeta.textClass} line-clamp-2">${escapeHTML(n.text)}</p>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Populate ID form inputs from state
+      document.getElementById('id-name-input').value = appState.profile.name;
+      document.getElementById('id-house-input').value = appState.profile.house;
+      document.getElementById('id-specialty-input').value = appState.profile.specialty;
+      selectAvatar(appState.profile.avatar);
+
+      initPlannerControls();
+      renderStickyNotes();
+      renderBookshelves();
+      renderDailyTimeline();
+      calculateJourneySegments();
+      renderTicketCanvas();
+      renderStudentIDCanvas();
+      updateDashboardStats();
+    });
+  </script>
+</body>
+</html>
